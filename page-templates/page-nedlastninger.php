@@ -44,6 +44,9 @@ if ( ! empty( $dl_cats ) && ! is_wp_error( $dl_cats ) ) : ?>
     ?>
     <li class="download-item reveal" data-category="<?php echo esc_attr( $cat_slug ); ?>" style="transition-delay:<?php echo min( $dl_index, 6 ) * 0.07; ?>s">
       <button class="download-header" type="button" aria-expanded="false">
+        <?php if ( has_post_thumbnail() ) : ?>
+          <span class="download-cover"><?php the_post_thumbnail( 'medium', array( 'alt' => '', 'loading' => 'lazy', 'decoding' => 'async', 'sizes' => '96px' ) ); ?></span>
+        <?php endif; ?>
         <span class="download-badge <?php echo esc_attr( $icon_class ); ?>"><?php echo esc_html( strtoupper( $filtype ?: 'PDF' ) ); ?></span>
         <h3 class="download-title"><?php the_title(); ?></h3>
         <?php if ( $cat_name_dl ) : ?><span class="download-tag"><?php echo esc_html( $cat_name_dl ); ?></span><?php endif; ?>
@@ -54,9 +57,6 @@ if ( ! empty( $dl_cats ) && ! is_wp_error( $dl_cats ) ) : ?>
       </button>
       <div class="download-panel" aria-hidden="true">
         <div class="download-panel-inner">
-          <?php if ( has_post_thumbnail() ) : ?>
-            <div class="download-thumb"><?php the_post_thumbnail( 'cpt-thumb' ); ?></div>
-          <?php endif; ?>
           <div class="download-body">
             <p class="download-desc"><?php echo wp_trim_words( get_the_content(), 30 ); ?></p>
             <?php if ( $filtype || $filstr ) : ?>
