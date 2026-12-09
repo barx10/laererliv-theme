@@ -42,7 +42,7 @@ if ( ! empty( $dl_cats ) && ! is_wp_error( $dl_cats ) ) : ?>
         $cat_name_dl = ( $dl_terms && ! is_wp_error( $dl_terms ) ) ? $dl_terms[0]->name : '';
         $icon_class = strtolower( $filtype );
     ?>
-    <li class="download-item reveal" data-category="<?php echo esc_attr( $cat_slug ); ?>" style="transition-delay:<?php echo $dl_index * 0.07; ?>s">
+    <li class="download-item reveal" data-category="<?php echo esc_attr( $cat_slug ); ?>" style="transition-delay:<?php echo min( $dl_index, 6 ) * 0.07; ?>s">
       <button class="download-header" type="button" aria-expanded="false">
         <span class="download-badge <?php echo esc_attr( $icon_class ); ?>"><?php echo esc_html( strtoupper( $filtype ?: 'PDF' ) ); ?></span>
         <h3 class="download-title"><?php the_title(); ?></h3>

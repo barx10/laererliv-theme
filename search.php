@@ -3,7 +3,7 @@
 <div class="page-header page-header--tall">
   <div class="page-header-inner">
     <div>
-      <p class="page-eyebrow page-anim" style="animation-delay:.1s">Soek</p>
+      <p class="page-eyebrow page-anim" style="animation-delay:.1s">Søk</p>
       <h1 class="page-title page-anim" style="animation-delay:.25s">Resultat for &laquo;<?php echo esc_html( get_search_query() ); ?>&raquo;</h1>
     </div>
   </div>
@@ -21,7 +21,7 @@
 </div>
 <?php the_posts_pagination( array( 'prev_text' => '&larr;', 'next_text' => '&rarr;' ) ); ?>
 <?php else : ?>
-<div class="about-section reveal"><p>Ingen innlegg funnet. Proev et annet soekeord.</p></div>
+<div class="about-section reveal"><p>Ingen innlegg funnet. Prøv et annet søkeord.</p></div>
 <?php endif; ?>
 
 <?php get_footer(); ?>

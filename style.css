@@ -3,7 +3,7 @@ Theme Name: Laererliv
 Theme URI: https://laererliv.no
 Author: Kenneth Bareksten
 Description: Skreddersydd tema for Laererliv. Fra klasserom til storsamfunn.
-Version: 1.1.4
+Version: 1.1.6
 Requires at least: 6.0
 Tested up to: 6.7
 Requires PHP: 7.4
@@ -99,9 +99,9 @@ nav.main-nav a:hover, nav.main-nav a.current-menu-item { color: var(--ink); }
 .archive-years { position: sticky; top: 80px; }
 .archive-years-label { font-size: 0.6rem; letter-spacing: 0.28em; text-transform: uppercase; color: var(--muted); font-weight: 500; margin-bottom: 1.5rem; }
 .year-wheel-wrapper { position: relative; user-select: none; display: flex; flex-direction: column; align-items: center; gap: 0.5rem; }
-.year-arrow { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; background: none; border: 1px solid var(--border); border-radius: 50%; cursor: pointer; color: var(--muted); font-size: 1rem; transition: background 0.2s, color 0.2s, border-color 0.2s; flex-shrink: 0; }
+.year-arrow { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; background: none; border: 1px solid #B5AFA5; border-radius: 50%; cursor: pointer; color: var(--muted); font-size: 1rem; transition: background 0.2s, color 0.2s, border-color 0.2s; flex-shrink: 0; }
 .year-arrow:hover { background: var(--forest); color: #fff; border-color: var(--forest); }
-.year-arrow:disabled { opacity: 0.25; cursor: default; pointer-events: none; }
+.year-arrow:disabled { opacity: 0.35; cursor: default; pointer-events: none; }
 .year-wheel-mask { position: relative; height: 240px; overflow: hidden; cursor: grab; -webkit-mask-image: linear-gradient(to bottom, transparent, #000 60px, #000 180px, transparent); mask-image: linear-gradient(to bottom, transparent, #000 60px, #000 180px, transparent); }
 .year-wheel-mask:active { cursor: grabbing; }
 .year-wheel-mask::before,
@@ -110,8 +110,8 @@ nav.main-nav a:hover, nav.main-nav a.current-menu-item { color: var(--ink); }
 .year-wheel-mask::after { bottom: 0; }
 .year-wheel-highlight { position: absolute; top: 90px; left: 0; right: 0; height: 60px; border-top: 1px solid var(--gold); border-bottom: 1px solid var(--gold); z-index: 1; pointer-events: none; }
 .year-list { list-style: none; transition: transform 0.35s cubic-bezier(0.23, 1, 0.32, 1); will-change: transform; }
-.year-btn { display: block; width: 100%; text-align: center; background: none; border: none; cursor: pointer; padding: 0; font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 400; color: var(--border); transition: color 0.3s, transform 0.3s, opacity 0.3s; letter-spacing: -0.02em; line-height: 60px; height: 60px; }
-.year-btn:hover { color: var(--muted); }
+.year-btn { display: block; width: 100%; text-align: center; background: none; border: none; cursor: pointer; padding: 0; font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 400; color: #857F75; /* Synlig mot papiret, over 3:1 for stor tekst */ transition: color 0.3s, transform 0.3s, opacity 0.3s; letter-spacing: -0.02em; line-height: 60px; height: 60px; }
+.year-btn:hover { color: var(--forest); }
 .year-btn.active { color: var(--ink); font-size: 2.4rem; }
 .archive-post-list { list-style: none; }
 .archive-post-item { padding: 1.75rem 0; border-bottom: 1px solid var(--border); display: grid; grid-template-columns: 100px 1fr; gap: 2rem; align-items: baseline; opacity: 0; transform: translateX(16px); transition: opacity 0.35s ease, transform 0.35s ease; }
@@ -327,13 +327,13 @@ nav.main-nav a:hover, nav.main-nav a.current-menu-item { color: var(--ink); }
 
 .article-layout { max-width: 1400px; margin: 0 auto; padding: 5rem 3rem 6rem; display: grid; grid-template-columns: 1fr 280px; gap: 7rem; align-items: start; }
 .article-body { max-width: 700px; }
-.article-body p { font-size: 1.05rem; line-height: 1.9; color: var(--ink); margin-bottom: 1.75rem; font-weight: 300; }
+.article-body p { font-size: 1.1rem; line-height: 1.85; color: var(--ink); margin-bottom: 1.75rem; font-weight: 350; }
 .article-body h2 { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 400; line-height: 1.25; margin: 3rem 0 1.25rem; color: var(--ink); }
 .article-body h3 { font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: 400; font-style: italic; margin: 2.5rem 0 1rem; color: var(--forest); }
 .article-body blockquote { border-left: 2px solid var(--gold); padding: 0.25rem 0 0.25rem 1.75rem; margin: 2.5rem 0; }
 .article-body blockquote p { font-family: 'Playfair Display', serif; font-size: 1.2rem; font-style: italic; font-weight: 400; color: var(--forest); line-height: 1.65; margin-bottom: 0; }
 .article-body ul, .article-body ol { margin: 1.5rem 0 1.75rem 1.5rem; }
-.article-body li { font-size: 1.05rem; line-height: 1.8; color: var(--ink); margin-bottom: 0.4rem; font-weight: 300; }
+.article-body li { font-size: 1.1rem; line-height: 1.8; color: var(--ink); margin-bottom: 0.4rem; font-weight: 350; }
 .article-body a { color: var(--forest); text-decoration: underline; text-underline-offset: 3px; transition: color 0.2s; }
 .article-body a:hover { color: var(--gold); }
 .article-body hr { border: none; border-top: 1px solid var(--border); margin: 3rem 0; }
@@ -361,6 +361,23 @@ nav.main-nav a:hover, nav.main-nav a.current-menu-item { color: var(--ink); }
 .pagination a, .pagination span { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; font-size: 0.8rem; font-weight: 500; color: var(--muted); border: 1px solid var(--border); text-decoration: none; transition: all 0.2s; }
 .pagination a:hover { border-color: var(--forest); color: var(--forest); }
 .pagination .current { background: var(--forest); color: #fff; border-color: var(--forest); }
+
+/* Informasjonskapselbanneret (utvidelse fra one.com) i temaets stil. ID-en trengs for å slå utvidelsens egne regler. */
+#oc_cb_wrapper.oc_cb_wrapper { background: var(--paper); color: var(--ink); opacity: 1; border-top: 1px solid var(--border); box-shadow: 0 -6px 24px rgba(14,14,12,0.06); min-height: 0; padding: 1.25rem 3rem; }
+#oc_cb_wrapper .oc_cb_content { width: 100%; max-width: 1400px; display: flex; align-items: center; justify-content: space-between; gap: 2rem; }
+#oc_cb_wrapper .oc_cb_text, #oc_cb_wrapper .oc_cb_btn_wrap { width: auto; }
+#oc_cb_wrapper .oc_cb_btn_wrap { flex-shrink: 0; }
+#oc_cb_wrapper p { font-family: 'Outfit', sans-serif; font-size: 0.85rem; font-weight: 300; line-height: 1.6; color: var(--muted); max-width: 70ch; }
+#oc_cb_wrapper p a { color: var(--forest); text-decoration: underline; text-underline-offset: 3px; }
+#oc_cb_wrapper #oc_cb_btn { font-family: 'Outfit', sans-serif; font-size: 0.65rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; line-height: 1; color: var(--forest); background: none; border: 1px solid var(--forest); border-radius: 3px; padding: 0.85rem 1.75rem; max-width: none; transition: background 0.25s, color 0.25s; }
+#oc_cb_wrapper #oc_cb_btn:hover, #oc_cb_wrapper #oc_cb_btn:focus-visible { background: var(--forest); color: #fff; }
+@media (max-width: 768px) {
+  #oc_cb_wrapper.oc_cb_wrapper { padding: 1.25rem 1.5rem; }
+  #oc_cb_wrapper .oc_cb_content { flex-direction: column; align-items: stretch; gap: 1rem; }
+  #oc_cb_wrapper .oc_cb_text { margin-bottom: 0; text-align: left; }
+  #oc_cb_wrapper .oc_cb_btn_wrap { text-align: left; }
+  #oc_cb_wrapper #oc_cb_btn { width: 100%; }
+}
 
 footer { background: var(--forest); color: rgba(255,255,255,0.7); padding: 2rem 2rem 1rem; }
 .footer-top { max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 3rem; padding-bottom: 2rem; border-bottom: 1px solid rgba(255,255,255,0.1); }
