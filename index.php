@@ -6,7 +6,7 @@
   <div class="hero-text">
     <p class="hero-eyebrow"><?php echo esc_html( get_theme_mod( 'laererliv_hero_eyebrow', 'Fra klasserom til storsamfunn' ) ); ?></p>
     <h1 class="hero-headline"><?php echo wp_kses_post( get_theme_mod( 'laererliv_hero_headline', 'Tanker om <em>skole</em>, teknologi og alt imellom' ) ); ?></h1>
-    <p class="hero-sub"><?php echo esc_html( get_theme_mod( 'laererliv_hero_sub', 'Kenneth Bareksten skriver om undervisning, digital kompetanse og hva som skjer naar laerere tar pennen.' ) ); ?></p>
+    <p class="hero-sub"><?php echo esc_html( get_theme_mod( 'laererliv_hero_sub', 'Kenneth Bareksten skriver om undervisning, digital kompetanse og hva som skjer når lærere tar pennen.' ) ); ?></p>
     <?php $cta_text = get_theme_mod( 'laererliv_hero_cta_text', 'Les innleggene' ); if ( $cta_text ) : ?>
     <a class="hero-cta" href="<?php echo esc_url( get_theme_mod( 'laererliv_hero_cta_url', '#featured' ) ); ?>"><?php echo esc_html( $cta_text ); ?> &rarr;</a>
     <?php endif; ?>
@@ -70,7 +70,7 @@ if ( $featured->have_posts() ) : $featured->the_post();
 <div class="section-header reveal"><h2><?php echo esc_html( get_theme_mod( 'laererliv_archive_heading', 'Arkiv' ) ); ?></h2></div>
 <section class="archive-section reveal">
   <div class="archive-years">
-    <p class="archive-years-label"><?php echo esc_html( get_theme_mod( 'laererliv_archive_years_label', 'Velg aar' ) ); ?></p>
+    <p class="archive-years-label"><?php echo esc_html( get_theme_mod( 'laererliv_archive_years_label', 'Velg år' ) ); ?></p>
     <div class="year-wheel-wrapper">
       <button class="year-arrow year-arrow--up" aria-label="Forrige år">&#8593;</button>
       <div class="year-wheel-mask">

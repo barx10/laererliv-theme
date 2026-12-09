@@ -792,7 +792,7 @@ function laererliv_customize_register( $wp_customize ) {
 
     // Undertekst
     $wp_customize->add_setting( 'laererliv_hero_sub', array(
-        'default'           => 'Kenneth Bareksten skriver om undervisning, digital kompetanse og hva som skjer naar laerere tar pennen.',
+        'default'           => 'Kenneth Bareksten skriver om undervisning, digital kompetanse og hva som skjer når lærere tar pennen.',
         'sanitize_callback' => 'sanitize_text_field',
     ) );
     $wp_customize->add_control( 'laererliv_hero_sub', array(
@@ -892,7 +892,7 @@ function laererliv_customize_register( $wp_customize ) {
     ) );
 
     $wp_customize->add_setting( 'laererliv_archive_years_label', array(
-        'default'           => 'Velg aar',
+        'default'           => 'Velg år',
         'sanitize_callback' => 'sanitize_text_field',
     ) );
     $wp_customize->add_control( 'laererliv_archive_years_label', array(
@@ -908,7 +908,7 @@ function laererliv_customize_register( $wp_customize ) {
     ) );
 
     $wp_customize->add_setting( 'laererliv_footer_desc', array(
-        'default'           => 'Kenneth skriver om skole, undervisning, teknologi og det som skjer naar disse verdener moetes. Lektor ved ungdomsskole i Oslo.',
+        'default'           => 'Kenneth skriver om skole, undervisning, teknologi og det som skjer når disse verdenene møtes. Lektor ved ungdomsskole i Oslo.',
         'sanitize_callback' => 'sanitize_text_field',
     ) );
     $wp_customize->add_control( 'laererliv_footer_desc', array(

@@ -79,8 +79,8 @@
     <div class="sidebar-block">
       <p class="sidebar-label">Del innlegget</p>
       <div class="sidebar-share">
-        <a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=<?php echo urlencode( get_permalink() ); ?>" target="_blank" rel="noopener">&rarr; Del paa LinkedIn</a>
-        <a class="share-btn" href="https://twitter.com/intent/tweet?url=<?php echo urlencode( get_permalink() ); ?>&amp;text=<?php echo urlencode( get_the_title() ); ?>" target="_blank" rel="noopener">&rarr; Del paa Twitter/X</a>
+        <a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=<?php echo urlencode( get_permalink() ); ?>" target="_blank" rel="noopener">&rarr; Del på LinkedIn</a>
+        <a class="share-btn" href="https://twitter.com/intent/tweet?url=<?php echo urlencode( get_permalink() ); ?>&amp;text=<?php echo urlencode( get_the_title() ); ?>" target="_blank" rel="noopener">&rarr; Del på Twitter/X</a>
         <a class="share-btn share-copy" href="#">&rarr; Kopier lenke</a>
       </div>
     </div>
