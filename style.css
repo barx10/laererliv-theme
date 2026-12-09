@@ -3,7 +3,7 @@ Theme Name: Laererliv
 Theme URI: https://laererliv.no
 Author: Kenneth Bareksten
 Description: Skreddersydd tema for Laererliv. Fra klasserom til storsamfunn.
-Version: 1.1.8
+Version: 1.1.9
 Requires at least: 6.0
 Tested up to: 6.7
 Requires PHP: 7.4
@@ -383,7 +383,7 @@ nav.main-nav a:hover, nav.main-nav a.current-menu-item { color: var(--ink); }
   #oc_cb_wrapper #oc_cb_btn { width: 100%; }
 }
 
-footer { background: var(--forest); color: rgba(255,255,255,0.7); padding: 2rem 2rem 1rem; }
+footer { background: #2B3A33; /* Dempet grønn, roligere mot papiret */ color: rgba(255,255,255,0.7); padding: 2rem 2rem 1rem; }
 .footer-top { max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 3rem; padding-bottom: 2rem; border-bottom: 1px solid rgba(255,255,255,0.1); }
 .footer-logo { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #fff; margin-bottom: 1rem; display: block; text-decoration: none; }
 .footer-desc { font-size: 0.85rem; line-height: 1.8; max-width: 320px; }
