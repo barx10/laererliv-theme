@@ -26,7 +26,10 @@ document.addEventListener('DOMContentLoaded', function () {
   // REVEAL ON SCROLL
   // ========================================
   var reveals = document.querySelectorAll('.reveal');
-  if (reveals.length) {
+  window.laererlivReveal = true;
+  if (reveals.length && !('IntersectionObserver' in window)) {
+    reveals.forEach(function (el) { el.classList.add('visible'); });
+  } else if (reveals.length) {
     var observer = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
         if (e.isIntersecting) {
