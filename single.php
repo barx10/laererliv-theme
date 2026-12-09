@@ -36,6 +36,8 @@
       <div class="article-meta-divider"></div>
       <span class="article-readtime"><?php echo laererliv_lesetid( get_the_ID() ); ?></span>
     </div>
+    <?php // Vises bare på utskrift, så leseren vet hvor teksten kommer fra. ?>
+    <p class="print-source">Hentet fra <?php echo esc_html( preg_replace( '~^https?://(www\.)?~', '', get_permalink() ) ); ?></p>
   </div>
   <div class="article-header-aside">
     <?php if ( has_excerpt() ) : ?>

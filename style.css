@@ -3,7 +3,7 @@ Theme Name: Laererliv
 Theme URI: https://laererliv.no
 Author: Kenneth Bareksten
 Description: Skreddersydd tema for Laererliv. Fra klasserom til storsamfunn.
-Version: 1.1.7
+Version: 1.1.8
 Requires at least: 6.0
 Tested up to: 6.7
 Requires PHP: 7.4
@@ -493,4 +493,32 @@ nav.main-nav.open a {
   .pub-thumb { display: none; }
   .filter-inner { padding: 0 1.5rem; overflow-x: auto; }
   .about-sidebar { grid-template-columns: 1fr; }
+}
+
+/* ========================================
+   UTSKRIFT
+   Ren tekst på hvitt: meny, bunntekst, deling, banner og papirbakgrunn skjules.
+   ======================================== */
+.print-source { display: none; }
+@media print {
+  @page { margin: 2cm 2.2cm; }
+  html, body { background: #fff !important; color: #000; font-size: 11pt; }
+  body::before { display: none; }
+  #site-header, footer, .menu-toggle, .main-nav, .breadcrumb, .read-progress, .article-sidebar, .post-nav,
+  .share-btn, .filter-bar, #oc_cb_wrapper, .year-wheel-wrapper, .app-play, .video-modal { display: none !important; }
+  .js .reveal, .reveal, .page-anim, .hero-eyebrow, .hero-headline, .hero-sub, .hero-cta, .hero-portrait { opacity: 1 !important; transform: none !important; animation: none !important; transition: none !important; }
+  .article-header, .page-header { padding: 0 !important; margin: 0 0 1.5rem !important; border: none !important; background: none !important; }
+  .article-header, .article-header-main, .article-header-aside, .article-layout, .article-image-inner, .page-header-inner { display: block !important; max-width: none !important; padding: 0 !important; margin-left: 0 !important; }
+  .article-title { font-size: 24pt; line-height: 1.15; margin-bottom: 0.6rem; }
+  .article-meta { margin-bottom: 0.4rem; }
+  .print-source { display: block; font-size: 9pt; color: #444; margin-top: 0.4rem; }
+  .article-excerpt-box { background: none; border-left: 2px solid #999; padding: 0.5rem 0 0.5rem 1rem; margin: 1rem 0; }
+  .article-image { border: none; background: none; margin: 0 0 1.5rem; }
+  .article-image img { max-height: 9cm; width: auto; max-width: 100%; }
+  .article-body { max-width: none; }
+  .article-body p, .article-body li { font-size: 11pt; line-height: 1.55; font-weight: 400; color: #000; orphans: 3; widows: 3; }
+  .article-body h2, .article-body h3 { page-break-after: avoid; break-after: avoid; color: #000; }
+  .article-body img, .article-body blockquote, .article-body figure { page-break-inside: avoid; break-inside: avoid; }
+  .article-body a { color: #000; text-decoration: underline; }
+  .article-body a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 8.5pt; color: #555; word-break: break-all; }
 }
