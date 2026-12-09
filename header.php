@@ -4,6 +4,8 @@
 <meta charset="<?php bloginfo( 'charset' ); ?>">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#1E3A2F">
+<?php // Klassen js lar CSS skjule innhold som skal tones inn. Starter ikke main.js, fjernes klassen og alt vises. ?>
+<script>document.documentElement.classList.add('js');addEventListener('load',function(){setTimeout(function(){if(!window.laererlivReveal)document.documentElement.classList.remove('js');},1500);});</script>
 <?php wp_head(); ?>
 </head>
 <body <?php body_class(); ?>>

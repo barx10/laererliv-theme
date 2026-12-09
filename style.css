@@ -3,7 +3,7 @@ Theme Name: Laererliv
 Theme URI: https://laererliv.no
 Author: Kenneth Bareksten
 Description: Skreddersydd tema for Laererliv. Fra klasserom til storsamfunn.
-Version: 1.1.3
+Version: 1.1.4
 Requires at least: 6.0
 Tested up to: 6.7
 Requires PHP: 7.4
@@ -24,7 +24,7 @@ Text Domain: laererliv
   --cream: #EDE9E1;
   --forest: #1E3A2F;
   --gold: #B8965A;
-  --muted: #7A7670;
+  --muted: #625E58; /* Mørket fra #7A7670 for å nå 4,5:1 mot papiret */
   --border: #D8D4CC;
 }
 html { font-size: 16px; scroll-behavior: smooth; }
@@ -73,7 +73,7 @@ nav.main-nav a:hover, nav.main-nav a.current-menu-item { color: var(--ink); }
 .featured-title a { color: var(--ink); text-decoration: none; transition: color 0.2s; }
 .featured-title a:hover { color: var(--forest); }
 .featured-excerpt { font-size: 0.95rem; color: var(--muted); line-height: 1.8; margin-bottom: 2rem; }
-.featured-img { aspect-ratio: 4/3; background: var(--cream); position: relative; overflow: hidden; }
+.featured-img { aspect-ratio: 4/3; background: var(--cream) url('assets/img/papir.webp') center / cover; position: relative; overflow: hidden; }
 .featured-img img { width: 100%; height: 100%; object-fit: cover; }
 .featured-img-label { position: absolute; bottom: 1.5rem; left: 1.5rem; background: var(--paper); padding: 0.4rem 0.8rem; font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; font-weight: 500; color: var(--forest); }
 
@@ -81,8 +81,11 @@ nav.main-nav a:hover, nav.main-nav a.current-menu-item { color: var(--ink); }
 .post-card { padding: 2.5rem; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); display: flex; flex-direction: column; gap: 1rem; transition: background 0.25s; }
 .post-card:hover { background: var(--cream); }
 .post-card a.post-card-link { text-decoration: none; color: inherit; display: flex; flex-direction: column; gap: 1rem; height: 100%; }
-.post-card-img { aspect-ratio: 16/10; overflow: hidden; margin-bottom: 0.5rem; background: var(--cream); }
+.post-card-img { aspect-ratio: 16/10; overflow: hidden; margin-bottom: 0.5rem; background: var(--cream) url('assets/img/papir.webp') center / cover; }
 .post-card-img img { width: 100%; height: 100%; object-fit: cover; }
+/* Felles varm sort-hvitt-tone på bildene i kort, som portrettet. Fargene kommer frem ved peking. */
+.featured-img img, .post-card-img img { filter: grayscale(100%) sepia(0.18) contrast(1.05) brightness(1.05); mix-blend-mode: multiply; transition: filter 0.5s ease; }
+.featured:hover .featured-img img, .post-card:hover .post-card-img img, .post-card:focus-within .post-card-img img { filter: none; mix-blend-mode: normal; }
 .post-tag { font-size: 0.6rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); font-weight: 500; }
 .post-card-title { font-family: 'Playfair Display', serif; font-size: 1.25rem; font-weight: 400; line-height: 1.3; color: var(--ink); transition: color 0.2s; }
 .post-card:hover .post-card-title { color: var(--forest); }
@@ -378,8 +381,10 @@ footer { background: var(--forest); color: rgba(255,255,255,0.7); padding: 2rem 
 .hero-sub { animation: fadeUp 0.7s ease 0.4s both; }
 .hero-cta { animation: fadeUp 0.7s ease 0.55s both; }
 .hero-portrait { animation: slideUp 0.9s ease both; }
-.reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.7s ease, transform 0.7s ease; }
-.reveal.visible { opacity: 1; transform: translateY(0); }
+/* Skjules bare når skriptet kjører (klassen js settes i header.php), så innholdet aldri blir borte. */
+.js .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.js .reveal.visible { opacity: 1; transform: translateY(0); }
+@media (prefers-reduced-motion: reduce) { .js .reveal { opacity: 1; transform: none; transition: none; } }
 
 @media (max-width: 1100px) {
   .article-header { grid-template-columns: 1fr; gap: 3rem; }
