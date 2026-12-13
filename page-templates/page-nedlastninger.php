@@ -7,17 +7,17 @@ get_header(); ?>
 <div class="page-header page-header--tall">
   <div class="page-header-inner">
     <div>
-      <p class="page-eyebrow page-anim" style="animation-delay:.1s">Ressurser</p>
-      <h1 class="page-title page-anim" style="animation-delay:.25s">Ned&shy;lastninger</h1>
+      <p class="page-eyebrow page-anim page-anim--1">Ressurser</p>
+      <h1 class="page-title page-anim page-anim--2">Ned&shy;lastninger</h1>
     </div>
-    <p class="page-intro page-anim" style="animation-delay:.4s"><?php echo esc_html( get_theme_mod( 'laererliv_nedlastninger_intro', 'Bøker, artikler og undervisningsmateriell til fri nedlasting.' ) ); ?></p>
+    <p class="page-intro page-anim page-anim--3"><?php echo esc_html( get_theme_mod( 'laererliv_nedlastninger_intro', 'Bøker, artikler og undervisningsmateriell til fri nedlasting.' ) ); ?></p>
   </div>
 </div>
 
 <?php
 $dl_cats = get_terms( array( 'taxonomy' => 'nedlastning_kategori', 'hide_empty' => true ) );
 if ( ! empty( $dl_cats ) && ! is_wp_error( $dl_cats ) ) : ?>
-<div class="filter-bar page-anim" style="animation-delay:.5s">
+<div class="filter-bar page-anim page-anim--4">
   <div class="filter-inner">
     <button class="filter-btn active" data-filter="alle">Alle</button>
     <?php foreach ( $dl_cats as $cat ) : ?>

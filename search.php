@@ -3,8 +3,8 @@
 <div class="page-header page-header--tall">
   <div class="page-header-inner">
     <div>
-      <p class="page-eyebrow page-anim" style="animation-delay:.1s">Søk</p>
-      <h1 class="page-title page-anim" style="animation-delay:.25s">Resultat for &laquo;<?php echo esc_html( get_search_query() ); ?>&raquo;</h1>
+      <p class="page-eyebrow page-anim page-anim--1">Søk</p>
+      <h1 class="page-title page-anim page-anim--2">Resultat for &laquo;<?php echo esc_html( get_search_query() ); ?>&raquo;</h1>
     </div>
   </div>
 </div>

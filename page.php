@@ -5,8 +5,8 @@
 <div class="page-header page-header--tall">
   <div class="page-header-inner">
     <div>
-      <p class="page-eyebrow page-anim" style="animation-delay:.1s">Side</p>
-      <h1 class="page-title page-anim" style="animation-delay:.25s"><?php the_title(); ?></h1>
+      <p class="page-eyebrow page-anim page-anim--1">Side</p>
+      <h1 class="page-title page-anim page-anim--2"><?php the_title(); ?></h1>
     </div>
   </div>
 </div>
