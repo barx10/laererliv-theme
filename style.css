@@ -3,7 +3,7 @@ Theme Name: Laererliv
 Theme URI: https://laererliv.no
 Author: Kenneth Bareksten
 Description: Skreddersydd tema for Laererliv. Fra klasserom til storsamfunn.
-Version: 1.4.0
+Version: 1.5.1
 Requires at least: 6.0
 Tested up to: 6.7
 Requires PHP: 7.4
@@ -58,7 +58,7 @@ nav.main-nav a:hover, nav.main-nav a.current-menu-item { color: var(--ink); text
 .hero-eyebrow { font-size: var(--fs-label); letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold-ink); font-weight: 500; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 1rem; }
 .hero-eyebrow::before { content: ''; width: 32px; height: 1px; background: var(--gold); }
 .hero-headline { font-family: 'Playfair Display', serif; font-size: clamp(3rem, 6vw, 6rem); font-weight: 400; line-height: 1.02; letter-spacing: -0.025em; margin-bottom: 2rem; }
-.hero-headline em { font-style: italic; color: var(--forest); }
+.hero-headline em { font-style: italic; color: var(--gold); }
 .hero-sub { font-size: 1.05rem; color: var(--muted); line-height: 1.75; max-width: 420px; margin-bottom: 3rem; font-weight: 300; }
 .hero-cta { display: inline-flex; align-items: center; gap: 0.75rem; font-size: var(--fs-label); font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--forest); text-decoration: none; border-bottom: 1px solid var(--forest); padding-bottom: 0.25rem; transition: gap var(--dur), color var(--dur); }
 .hero-cta:hover { gap: 1.25rem; color: var(--gold-ink); border-color: var(--gold); }
@@ -138,7 +138,7 @@ nav.main-nav a:hover, nav.main-nav a.current-menu-item { color: var(--ink); text
 .page-eyebrow { font-size: var(--fs-label); letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold-ink); font-weight: 500; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 1rem; }
 .page-eyebrow::before { content: ''; width: 32px; height: 1px; background: var(--gold); }
 .page-title { font-family: 'Playfair Display', serif; font-size: clamp(3rem, 5vw, 5rem); font-weight: 400; line-height: 1.05; letter-spacing: -0.02em; }
-.page-title em { font-style: italic; color: var(--forest); }
+.page-title em { font-style: italic; color: var(--gold); }
 .page-intro { font-size: 1rem; line-height: 1.85; color: var(--muted); max-width: 480px; align-self: end; padding-bottom: 0.25rem; }
 .page-intro a { color: var(--forest); text-decoration: underline; text-underline-offset: 3px; transition: color var(--dur); }
 .page-intro a:hover { color: var(--gold-ink); }
@@ -561,7 +561,7 @@ h1, h2, h3, .hero-headline, .featured-title, .article-title, .post-card-title { 
 .article-body p, .about-body p, .featured-excerpt, .hero-sub { text-wrap: pretty; }
 
 /* Hero: hovedhandlingen blir en fylt knapp */
-.hero .hero-cta { background: var(--forest); color: #fff; border: 0; border-radius: var(--radius); padding: 1rem 1.75rem; transition: background var(--dur), gap var(--dur); }
+.hero .hero-cta { background: var(--gold); color: var(--ink); border: 0; border-radius: var(--radius); padding: 1rem 1.75rem; transition: background var(--dur), gap var(--dur); }
 .hero .hero-cta:hover { background: var(--ink); color: #fff; gap: 1.25rem; }
 
 /* Kort: gull linje over kortet og lett bildezoom ved peking og fokus */
@@ -603,3 +603,33 @@ footer { border-top: 3px solid var(--gold); padding: 4rem 2rem 1.5rem; }
 @media (max-width: 640px) { .empty-state { padding: 3rem 1.5rem 6rem; } footer { padding: 3rem 1.5rem 1.5rem; } }
 @media (prefers-reduced-motion: reduce) { .post-card:hover .post-card-img img, .post-card:focus-within .post-card-img img { transform: none; } }
 .empty-state .page-intro { margin-bottom: 2rem; }
+
+/* ========================================
+   UNDERSIDER (fase 3b)
+   ======================================== */
+/* Filterlinje: samme halvgjennomsiktige papir som headeren, og ruller sidelengs på små skjermer */
+.filter-bar { background: rgba(247,245,240,0.92); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+.filter-inner { scrollbar-width: none; }
+.filter-inner::-webkit-scrollbar { display: none; }
+.filter-btn { white-space: nowrap; }
+
+/* Filtypene i temaets palett i stedet for blått og oransje */
+.download-badge.doc { color: var(--forest); border-color: rgba(30,58,47,0.25); background: rgba(30,58,47,0.06); }
+.download-badge.pptx { color: var(--gold-ink); border-color: rgba(184,150,90,0.45); background: rgba(184,150,90,0.1); }
+.download-item:hover { border-color: rgba(30,58,47,0.35); }
+
+/* Spill av-knapper: hvit på gull ga for lav kontrast, så hover blir mørk */
+.app-media .app-play:hover, .app-media .app-play:focus-visible, .podcast-play:hover, .podcast-play:focus-visible { background: var(--ink); }
+
+/* Apper og prosjekter: samme gull linje som innleggskortene */
+.app-item::before, .project-item::before { content: ''; position: absolute; top: -1px; left: 0; right: 0; height: 2px; background: var(--gold); transform: scaleX(0); transform-origin: left; transition: transform 0.45s cubic-bezier(0.23, 1, 0.32, 1); z-index: 2; }
+.app-item:hover::before, .project-item:hover::before, .app-item:focus-within::before, .project-item:focus-within::before { transform: scaleX(1); }
+
+/* Publikasjoner og podkast */
+.pub-year { color: var(--gold-ink); font-size: 2.4rem; font-style: italic; }
+.podcast-player iframe { border-radius: var(--radius); }
+
+/* Om og vanlige sider: første avsnitt som ingress */
+.about-body > p:first-child { font-family: 'Playfair Display', serif; font-size: 1.4rem; line-height: 1.6; font-weight: 400; color: var(--ink); margin-bottom: 2.25rem; }
+@media (max-width: 640px) { .about-body > p:first-child { font-size: 1.2rem; } .pub-year { font-size: 1.8rem; } }
+@media (prefers-reduced-motion: reduce) { .app-item::before, .project-item::before { transition: none; } }

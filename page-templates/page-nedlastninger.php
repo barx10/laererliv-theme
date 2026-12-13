@@ -8,7 +8,7 @@ get_header(); ?>
   <div class="page-header-inner">
     <div>
       <p class="page-eyebrow page-anim page-anim--1">Ressurser</p>
-      <h1 class="page-title page-anim page-anim--2">Ned&shy;lastninger</h1>
+      <h1 class="page-title page-anim page-anim--2">Bøker og <em>ned&shy;lastninger</em></h1>
     </div>
     <p class="page-intro page-anim page-anim--3"><?php echo esc_html( get_theme_mod( 'laererliv_nedlastninger_intro', 'Bøker, artikler og undervisningsmateriell til fri nedlasting.' ) ); ?></p>
   </div>
