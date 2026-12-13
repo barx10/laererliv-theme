@@ -3,7 +3,7 @@ Theme Name: Laererliv
 Theme URI: https://laererliv.no
 Author: Kenneth Bareksten
 Description: Skreddersydd tema for Laererliv. Fra klasserom til storsamfunn.
-Version: 1.5.1
+Version: 1.5.2
 Requires at least: 6.0
 Tested up to: 6.7
 Requires PHP: 7.4
@@ -20,7 +20,7 @@ Text Domain: laererliv
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 :root {
   --ink: #0E0E0C;
-  --paper: #F7F5F0;
+  --paper: #F8F4EE;
   --cream: #EDE9E1;
   --forest: #1E3A2F;
   --gold: #B8965A;
@@ -42,7 +42,7 @@ body { background: var(--paper); color: var(--ink); font-family: 'Outfit', sans-
 body::before { content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: var(--paper) url('assets/img/papir.webp') center / cover no-repeat; }
 @media (max-width: 900px) { body::before { background-image: url('assets/img/papir-sm.webp'); } }
 
-#site-header { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: rgba(247,245,240,0.9); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); padding: 0 3rem; display: flex; align-items: center; justify-content: space-between; height: 60px; transition: box-shadow 0.3s; }
+#site-header { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: rgba(248,244,238,0.9); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); padding: 0 3rem; display: flex; align-items: center; justify-content: space-between; height: 60px; transition: box-shadow 0.3s; }
 #site-header.scrolled { box-shadow: 0 2px 20px rgba(0,0,0,0.06); }
 .admin-bar #site-header { top: 32px; }
 @media screen and (max-width: 782px) { .admin-bar #site-header { top: 46px; } }
@@ -65,7 +65,7 @@ nav.main-nav a:hover, nav.main-nav a.current-menu-item { color: var(--ink); text
 .hero-portrait { position: relative; background: var(--cream) url('assets/img/papir.webp') center / cover; overflow: hidden; display: flex; align-items: center; justify-content: center; }
 .hero-portrait-svg { width: 100%; height: 100%; background: #e8e4dc; }
 /* Sort-hvitt med varm tone, blandet inn i papiret så bildet får samme farge som resten av siden. */
-.hero-portrait-img { width: 100%; height: 100%; object-fit: cover; object-position: center top; filter: grayscale(100%) sepia(0.18) contrast(1.05) brightness(1.08); mix-blend-mode: multiply; display: block; }
+.hero-portrait-img { width: 100%; height: 100%; object-fit: cover; object-position: center top; filter: grayscale(100%) contrast(1.05) brightness(1.05); mix-blend-mode: multiply; display: block; }
 .hero-portrait-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(30,26,20,0.62) 0%, transparent 45%); pointer-events: none; }
 .hero-portrait-caption { position: absolute; bottom: 2.5rem; left: 2.5rem; right: 2.5rem; }
 .hero-portrait-name { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 400; color: #fff; letter-spacing: 0.05em; margin-bottom: 0.3rem; }
@@ -93,7 +93,7 @@ nav.main-nav a:hover, nav.main-nav a.current-menu-item { color: var(--ink); text
 .post-card-img { aspect-ratio: 16/10; overflow: hidden; margin-bottom: 0.5rem; background: var(--cream) url('assets/img/papir.webp') center / cover; }
 .post-card-img img { width: 100%; height: 100%; object-fit: cover; }
 /* Felles varm sort-hvitt-tone på bildene i kort, som portrettet. Fargene kommer frem ved peking. */
-.featured-img img, .post-card-img img { filter: grayscale(100%) sepia(0.18) contrast(1.05) brightness(1.05); mix-blend-mode: multiply; transition: filter 0.5s ease, transform 0.6s cubic-bezier(0.23, 1, 0.32, 1); }
+.featured-img img, .post-card-img img { filter: grayscale(100%) contrast(1.05) brightness(1.05); mix-blend-mode: multiply; transition: filter 0.5s ease, transform 0.6s cubic-bezier(0.23, 1, 0.32, 1); }
 .featured:hover .featured-img img, .post-card:hover .post-card-img img, .post-card:focus-within .post-card-img img { filter: none; mix-blend-mode: normal; }
 .post-tag { font-size: var(--fs-label); letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold-ink); font-weight: 500; }
 .post-card-title { font-family: 'Playfair Display', serif; font-size: 1.25rem; font-weight: 400; line-height: 1.3; color: var(--ink); transition: color var(--dur); }
@@ -187,7 +187,7 @@ nav.main-nav a:hover, nav.main-nav a.current-menu-item { color: var(--ink); text
 
 /* Omslaget vises i raden, med samme varme tone som bildene på forsiden. Fargene kommer frem ved peking og når raden er åpen. */
 .download-cover { width: 44px; height: 58px; flex-shrink: 0; overflow: hidden; border-radius: 2px; border: 1px solid var(--border); background: var(--cream) url('assets/img/papir.webp') center / cover; }
-.download-cover img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; filter: grayscale(100%) sepia(0.18) contrast(1.05) brightness(1.05); mix-blend-mode: multiply; transition: filter 0.4s ease; }
+.download-cover img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; filter: grayscale(100%) contrast(1.05) brightness(1.05); mix-blend-mode: multiply; transition: filter 0.4s ease; }
 .download-item:hover .download-cover img, .download-item.open .download-cover img, .download-header:focus-visible .download-cover img { filter: none; mix-blend-mode: normal; }
 .download-thumb { width: 72px; height: 90px; overflow: hidden; flex-shrink: 0; border-radius: var(--radius); border: 1px solid var(--border); }
 .download-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -608,7 +608,7 @@ footer { border-top: 3px solid var(--gold); padding: 4rem 2rem 1.5rem; }
    UNDERSIDER (fase 3b)
    ======================================== */
 /* Filterlinje: samme halvgjennomsiktige papir som headeren, og ruller sidelengs på små skjermer */
-.filter-bar { background: rgba(247,245,240,0.92); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+.filter-bar { background: rgba(248,244,238,0.92); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
 .filter-inner { scrollbar-width: none; }
 .filter-inner::-webkit-scrollbar { display: none; }
 .filter-btn { white-space: nowrap; }
