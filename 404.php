@@ -10,4 +10,13 @@
   </div>
 </div>
 
+<div class="empty-state">
+  <?php get_search_form(); ?>
+  <nav class="empty-state-links" aria-label="Populære sider">
+    <a href="<?php echo esc_url( home_url( '/nedlastninger/' ) ); ?>">Nedlastninger</a>
+    <a href="<?php echo esc_url( home_url( '/apper-og-nettsider/' ) ); ?>">Apper og nettsider</a>
+    <a href="<?php echo esc_url( home_url( '/andre-publikasjoner/' ) ); ?>">Andre publikasjoner</a>
+  </nav>
+</div>
+
 <?php get_footer(); ?>

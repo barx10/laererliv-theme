@@ -21,7 +21,10 @@
 </div>
 <?php the_posts_pagination( array( 'prev_text' => '&larr;', 'next_text' => '&rarr;' ) ); ?>
 <?php else : ?>
-<div class="about-section reveal"><p>Ingen innlegg funnet. Prøv et annet søkeord.</p></div>
+<div class="empty-state">
+  <p class="page-intro">Ingen innlegg funnet. Prøv et annet søkeord.</p>
+  <?php get_search_form(); ?>
+</div>
 <?php endif; ?>
 
 <?php get_footer(); ?>
