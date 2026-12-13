@@ -16,9 +16,22 @@ document.addEventListener('DOMContentLoaded', function () {
   var menuToggle = document.querySelector('.menu-toggle');
   var mainNav = document.querySelector('nav.main-nav');
   if (menuToggle && mainNav) {
+    var setMenu = function (open) {
+      menuToggle.classList.toggle('open', open);
+      mainNav.classList.toggle('open', open);
+      menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    };
     menuToggle.addEventListener('click', function () {
-      menuToggle.classList.toggle('open');
-      mainNav.classList.toggle('open');
+      setMenu(!mainNav.classList.contains('open'));
+    });
+    mainNav.addEventListener('click', function (e) {
+      if (e.target.closest('a')) setMenu(false);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && mainNav.classList.contains('open')) {
+        setMenu(false);
+        menuToggle.focus();
+      }
     });
   }
 
@@ -173,11 +186,18 @@ document.addEventListener('DOMContentLoaded', function () {
   if (copyBtn) {
     copyBtn.addEventListener('click', function (e) {
       e.preventDefault();
+      var status = document.getElementById('copy-status');
+      var say = function (msg) {
+        if (status) status.textContent = msg;
+        setTimeout(function () { if (status) status.textContent = ''; }, 3000);
+      };
+      if (!navigator.clipboard) { say('Kunne ikke kopiere lenken'); return; }
       navigator.clipboard.writeText(window.location.href).then(function () {
         var original = copyBtn.textContent;
         copyBtn.textContent = '✓ Kopiert!';
+        say('Lenken er kopiert');
         setTimeout(function () { copyBtn.textContent = original; }, 2000);
-      });
+      }, function () { say('Kunne ikke kopiere lenken'); });
     });
   }
 
@@ -344,10 +364,13 @@ document.addEventListener('DOMContentLoaded', function () {
 
   // Scroll wheel
   mask.addEventListener('wheel', function (e) {
+    var direction = e.deltaY > 0 ? 1 : -1;
+    // Slipp siden løs når hjulet står i endeposisjon, så scrolling ikke setter seg fast
+    var next = currentIndex + direction;
+    if (next < 0 || next >= items.length) return;
     e.preventDefault();
     if (Math.abs(e.deltaY) < 50) return;
-    var direction = e.deltaY > 0 ? 1 : -1;
-    selectYear(currentIndex + direction);
+    selectYear(next);
   }, { passive: false });
 
   // Year arrow buttons
@@ -375,6 +398,20 @@ document.addEventListener('DOMContentLoaded', function () {
       if (currentIndex < items.length - 1) selectYear(currentIndex + 1);
     });
   }
+
+  // Tastatur: fokus på et år velger det, og piltaster blar
+  items.forEach(function (btn, i) {
+    btn.addEventListener('focus', function () { if (i !== currentIndex) selectYear(i); });
+  });
+  mask.addEventListener('keydown', function (e) {
+    var dir = e.key === 'ArrowDown' ? 1 : e.key === 'ArrowUp' ? -1 : 0;
+    if (!dir) return;
+    var next = currentIndex + dir;
+    if (next < 0 || next >= items.length) return;
+    e.preventDefault();
+    selectYear(next);
+    items[next].focus();
+  });
 
   // Init: velg første år
   selectYear(0, false);

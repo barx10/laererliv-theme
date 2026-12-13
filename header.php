@@ -11,12 +11,14 @@
 <body <?php body_class(); ?>>
 <?php wp_body_open(); ?>
 
+<a class="skip-link" href="#main">Hopp til innhold</a>
+
 <header id="site-header">
   <a class="logo" href="<?php echo esc_url( home_url( '/' ) ); ?>">Lærerliv</a>
-  <button class="menu-toggle" aria-label="Meny">
+  <button class="menu-toggle" type="button" aria-label="Meny" aria-expanded="false" aria-controls="primary-nav">
     <span></span><span></span><span></span>
   </button>
-  <nav class="main-nav">
+  <nav class="main-nav" id="primary-nav" aria-label="Hovedmeny">
     <?php
     if ( has_nav_menu( 'primary' ) ) {
         wp_nav_menu( array(
@@ -38,3 +40,5 @@
     ?>
   </nav>
 </header>
+
+<main id="main">

@@ -3,11 +3,11 @@
 <div class="page-header page-header--tall">
   <div class="page-header-inner">
     <div>
-      <p class="page-eyebrow page-anim" style="animation-delay:.1s"><?php echo is_category() ? 'Kategori' : 'Arkiv'; ?></p>
-      <h1 class="page-title page-anim" style="animation-delay:.25s"><?php the_archive_title(); ?></h1>
+      <p class="page-eyebrow page-anim page-anim--1"><?php echo is_category() ? 'Kategori' : 'Arkiv'; ?></p>
+      <h1 class="page-title page-anim page-anim--2"><?php the_archive_title(); ?></h1>
     </div>
     <?php if ( get_the_archive_description() ) : ?>
-    <p class="page-intro page-anim" style="animation-delay:.4s"><?php echo get_the_archive_description(); ?></p>
+    <p class="page-intro page-anim page-anim--3"><?php echo get_the_archive_description(); ?></p>
     <?php endif; ?>
   </div>
 </div>

@@ -1,8 +1,8 @@
 <?php get_header(); ?>
 
-<div class="read-progress" id="read-progress"></div>
+<div class="read-progress" id="read-progress" aria-hidden="true"></div>
 
-<div class="breadcrumb">
+<nav class="breadcrumb" aria-label="Brødsmuler">
   <div class="breadcrumb-inner">
     <a href="<?php echo esc_url( home_url( '/' ) ); ?>">Hjem</a>
     <span class="breadcrumb-sep">/</span>
@@ -11,9 +11,9 @@
       <a href="<?php echo esc_url( get_category_link( $cats[0]->term_id ) ); ?>"><?php echo esc_html( $cats[0]->name ); ?></a>
       <span class="breadcrumb-sep">/</span>
     <?php endif; ?>
-    <span class="breadcrumb-current"><?php the_title(); ?></span>
+    <span class="breadcrumb-current" aria-current="page"><?php the_title(); ?></span>
   </div>
-</div>
+</nav>
 
 <?php while ( have_posts() ) : the_post(); ?>
 
@@ -81,9 +81,10 @@
     <div class="sidebar-block">
       <p class="sidebar-label">Del innlegget</p>
       <div class="sidebar-share">
-        <a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=<?php echo urlencode( get_permalink() ); ?>" target="_blank" rel="noopener">&rarr; Del på LinkedIn</a>
-        <a class="share-btn" href="https://twitter.com/intent/tweet?url=<?php echo urlencode( get_permalink() ); ?>&amp;text=<?php echo urlencode( get_the_title() ); ?>" target="_blank" rel="noopener">&rarr; Del på Twitter/X</a>
-        <a class="share-btn share-copy" href="#">&rarr; Kopier lenke</a>
+        <a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=<?php echo urlencode( get_permalink() ); ?>" target="_blank" rel="noopener">&rarr; Del på LinkedIn<span class="screen-reader-text"> (åpnes i ny fane)</span></a>
+        <a class="share-btn" href="https://twitter.com/intent/tweet?url=<?php echo urlencode( get_permalink() ); ?>&amp;text=<?php echo urlencode( get_the_title() ); ?>" target="_blank" rel="noopener">&rarr; Del på Twitter/X<span class="screen-reader-text"> (åpnes i ny fane)</span></a>
+        <a class="share-btn share-copy" href="#" role="button">&rarr; Kopier lenke</a>
+        <span class="screen-reader-text" id="copy-status" role="status" aria-live="polite"></span>
       </div>
     </div>
   </aside>

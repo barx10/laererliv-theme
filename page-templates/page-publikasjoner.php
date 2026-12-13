@@ -7,17 +7,17 @@ get_header(); ?>
 <div class="page-header page-header--tall">
   <div class="page-header-inner">
     <div>
-      <p class="page-eyebrow page-anim" style="animation-delay:.1s">Publisert</p>
-      <h1 class="page-title page-anim" style="animation-delay:.25s">Andre <em>publikasjoner</em></h1>
+      <p class="page-eyebrow page-anim page-anim--1">Publisert</p>
+      <h1 class="page-title page-anim page-anim--2">Andre <em>publikasjoner</em></h1>
     </div>
-    <p class="page-intro page-anim" style="animation-delay:.4s"><?php echo esc_html( get_theme_mod( 'laererliv_publikasjoner_intro', 'Artikler og kronikker publisert i Utdanningsnytt, AI Avisen og andre medier.' ) ); ?></p>
+    <p class="page-intro page-anim page-anim--3"><?php echo esc_html( get_theme_mod( 'laererliv_publikasjoner_intro', 'Artikler og kronikker publisert i Utdanningsnytt, AI Avisen og andre medier.' ) ); ?></p>
   </div>
 </div>
 
 <?php
 $pub_kilder = get_terms( array( 'taxonomy' => 'pub_kilde', 'hide_empty' => true ) );
 if ( ! empty( $pub_kilder ) && ! is_wp_error( $pub_kilder ) ) : ?>
-<div class="filter-bar page-anim" style="animation-delay:.5s">
+<div class="filter-bar page-anim page-anim--4">
   <div class="filter-inner">
     <button class="filter-btn active" data-filter="alle">Alle</button>
     <?php foreach ( $pub_kilder as $kilde ) : ?>

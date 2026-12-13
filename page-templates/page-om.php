@@ -7,10 +7,10 @@ get_header(); ?>
 <div class="page-header page-header--tall">
   <div class="page-header-inner">
     <div>
-      <p class="page-eyebrow page-anim" style="animation-delay:.1s">Hvem</p>
-      <h1 class="page-title page-anim" style="animation-delay:.25s">Om <em>L&aelig;rerliv</em></h1>
+      <p class="page-eyebrow page-anim page-anim--1">Hvem</p>
+      <h1 class="page-title page-anim page-anim--2">Om <em>L&aelig;rerliv</em></h1>
     </div>
-    <p class="page-intro page-anim" style="animation-delay:.4s"><?php echo esc_html( get_theme_mod( 'laererliv_om_intro', 'Bloggen drives av Kenneth Bareksten, lektor og skribent i Oslo.' ) ); ?></p>
+    <p class="page-intro page-anim page-anim--3"><?php echo esc_html( get_theme_mod( 'laererliv_om_intro', 'Bloggen drives av Kenneth Bareksten, lektor og skribent i Oslo.' ) ); ?></p>
   </div>
 </div>
 
