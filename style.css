@@ -3,7 +3,7 @@ Theme Name: Laererliv
 Theme URI: https://laererliv.no
 Author: Kenneth Bareksten
 Description: Skreddersydd tema for Laererliv. Fra klasserom til storsamfunn.
-Version: 1.5.2
+Version: 1.6.0
 Requires at least: 6.0
 Tested up to: 6.7
 Requires PHP: 7.4
@@ -26,6 +26,8 @@ Text Domain: laererliv
   --gold: #B8965A;
   --gold-ink: #7E6029; /* Gull til tekst på lys bunn (5,4:1 mot papir). --gold er bare for linjer og flater */
   --gold-light: #CDAE74; /* Gull til tekst på mørk grønn bunn */
+  --gold-display: #98773A; /* Gull til stor tekst (kursiv i titler) på lys bunn, 3,8:1 mot papir */
+  --footer-bg: #2B3A33; /* Dempet grønn bunntekst, roligere mot papiret enn --forest */
   --max-w: 1400px;
   --fs-label: 0.72rem; /* Uppercase-etiketter, knapper og tagger */
   --fs-meta: 0.75rem;
@@ -37,8 +39,11 @@ Text Domain: laererliv
   --border: #D8D4CC;
 }
 html { font-size: 16px; scroll-behavior: smooth; }
-body { background: var(--paper); color: var(--ink); font-family: 'Outfit', sans-serif; font-weight: 300; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+body { background: var(--paper); color: var(--ink); font-family: 'Outfit', sans-serif; font-weight: 350; -webkit-font-smoothing: antialiased; overflow-x: clip; }
 /* Papirtekstur bak alle sider. Ligger fast i vinduet, så den strekkes ikke på lange sider. */
+::selection { background: var(--forest); color: var(--paper); }
+h1, h2, h3, .hero-headline, .featured-title, .article-title, .post-card-title { text-wrap: balance; }
+.article-body p, .about-body p, .featured-excerpt, .hero-sub { text-wrap: pretty; }
 body::before { content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: var(--paper) url('assets/img/papir.webp') center / cover no-repeat; }
 @media (max-width: 900px) { body::before { background-image: url('assets/img/papir-sm.webp'); } }
 
@@ -58,10 +63,13 @@ nav.main-nav a:hover, nav.main-nav a.current-menu-item { color: var(--ink); text
 .hero-eyebrow { font-size: var(--fs-label); letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold-ink); font-weight: 500; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 1rem; }
 .hero-eyebrow::before { content: ''; width: 32px; height: 1px; background: var(--gold); }
 .hero-headline { font-family: 'Playfair Display', serif; font-size: clamp(3rem, 6vw, 6rem); font-weight: 400; line-height: 1.02; letter-spacing: -0.025em; margin-bottom: 2rem; }
-.hero-headline em { font-style: italic; color: var(--gold); }
-.hero-sub { font-size: 1.05rem; color: var(--muted); line-height: 1.75; max-width: 420px; margin-bottom: 3rem; font-weight: 300; }
+.hero-headline em { font-style: italic; color: var(--gold-display); }
+.hero-sub { font-size: 1.05rem; color: var(--muted); line-height: 1.75; max-width: 420px; margin-bottom: 3rem; }
 .hero-cta { display: inline-flex; align-items: center; gap: 0.75rem; font-size: var(--fs-label); font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--forest); text-decoration: none; border-bottom: 1px solid var(--forest); padding-bottom: 0.25rem; transition: gap var(--dur), color var(--dur); }
 .hero-cta:hover { gap: 1.25rem; color: var(--gold-ink); border-color: var(--gold); }
+/* I heroen er hovedhandlingen en fylt knapp */
+.hero .hero-cta { background: var(--gold); color: var(--ink); border: 0; border-radius: var(--radius); padding: 1rem 1.75rem; transition: background var(--dur), gap var(--dur); }
+.hero .hero-cta:hover { background: var(--ink); color: #fff; gap: 1.25rem; }
 .hero-portrait { position: relative; background: var(--cream) url('assets/img/papir.webp') center / cover; overflow: hidden; display: flex; align-items: center; justify-content: center; }
 .hero-portrait-svg { width: 100%; height: 100%; background: #e8e4dc; }
 /* Sort-hvitt med varm tone, blandet inn i papiret så bildet får samme farge som resten av siden. */
@@ -95,6 +103,10 @@ nav.main-nav a:hover, nav.main-nav a.current-menu-item { color: var(--ink); text
 /* Felles varm sort-hvitt-tone på bildene i kort, som portrettet. Fargene kommer frem ved peking. */
 .featured-img img, .post-card-img img { filter: grayscale(100%) contrast(1.05) brightness(1.05); mix-blend-mode: multiply; transition: filter 0.5s ease, transform 0.6s cubic-bezier(0.23, 1, 0.32, 1); }
 .featured:hover .featured-img img, .post-card:hover .post-card-img img, .post-card:focus-within .post-card-img img { filter: none; mix-blend-mode: normal; }
+.post-card:hover .post-card-img img, .post-card:focus-within .post-card-img img { transform: scale(1.04); }
+/* Gull linje over kortet ved peking og fokus */
+.post-card::before { content: ''; position: absolute; top: -1px; left: 0; right: 0; height: 2px; background: var(--gold); transform: scaleX(0); transform-origin: left; transition: transform 0.45s cubic-bezier(0.23, 1, 0.32, 1); }
+.post-card:hover::before, .post-card:focus-within::before { transform: scaleX(1); }
 .post-tag { font-size: var(--fs-label); letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold-ink); font-weight: 500; }
 .post-card-title { font-family: 'Playfair Display', serif; font-size: 1.25rem; font-weight: 400; line-height: 1.3; color: var(--ink); transition: color var(--dur); }
 .post-card:hover .post-card-title { color: var(--forest); }
@@ -138,7 +150,7 @@ nav.main-nav a:hover, nav.main-nav a.current-menu-item { color: var(--ink); text
 .page-eyebrow { font-size: var(--fs-label); letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold-ink); font-weight: 500; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 1rem; }
 .page-eyebrow::before { content: ''; width: 32px; height: 1px; background: var(--gold); }
 .page-title { font-family: 'Playfair Display', serif; font-size: clamp(3rem, 5vw, 5rem); font-weight: 400; line-height: 1.05; letter-spacing: -0.02em; }
-.page-title em { font-style: italic; color: var(--gold); }
+.page-title em { font-style: italic; color: var(--gold-display); }
 .page-intro { font-size: 1rem; line-height: 1.85; color: var(--muted); max-width: 480px; align-self: end; padding-bottom: 0.25rem; }
 .page-intro a { color: var(--forest); text-decoration: underline; text-underline-offset: 3px; transition: color var(--dur); }
 .page-intro a:hover { color: var(--gold-ink); }
@@ -148,16 +160,18 @@ nav.main-nav a:hover, nav.main-nav a.current-menu-item { color: var(--ink); text
 .page-anim--3 { animation-delay: 0.4s; }
 .page-anim--4 { animation-delay: 0.5s; }
 
-.filter-bar { border-bottom: 1px solid var(--border); background: var(--paper); position: sticky; top: 60px; z-index: 50; }
-.filter-inner { max-width: var(--max-w); margin: 0 auto; padding: 0 3rem; display: flex; gap: 0; }
-.filter-btn { font-size: var(--fs-label); letter-spacing: 0.2em; text-transform: uppercase; font-weight: 500; color: var(--muted); background: none; border: none; border-bottom: 2px solid transparent; padding: 1rem 1.5rem; cursor: pointer; transition: color var(--dur), border-color var(--dur); font-family: 'Outfit', sans-serif; }
+/* Filterlinje: samme halvgjennomsiktige papir som headeren, og ruller sidelengs på små skjermer */
+.filter-bar { border-bottom: 1px solid var(--border); background: rgba(248,244,238,0.92); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); position: sticky; top: 60px; z-index: 50; }
+.filter-inner { max-width: var(--max-w); margin: 0 auto; padding: 0 3rem; display: flex; gap: 0; scrollbar-width: none; }
+.filter-inner::-webkit-scrollbar { display: none; }
+.filter-btn { font-size: var(--fs-label); letter-spacing: 0.2em; text-transform: uppercase; font-weight: 500; color: var(--muted); background: none; border: none; border-bottom: 2px solid transparent; padding: 1rem 1.5rem; cursor: pointer; transition: color var(--dur), border-color var(--dur); font-family: 'Outfit', sans-serif; white-space: nowrap; }
 .filter-btn:first-child { padding-left: 0; }
 .filter-btn.active, .filter-btn:hover { color: var(--ink); border-bottom-color: var(--gold); }
 
 .downloads-section { max-width: 900px; margin: 0 auto; padding: 4rem 3rem 8rem; }
 .downloads-list { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
 .download-item { border: 1px solid var(--border); border-radius: 6px; background: var(--paper); transition: background 0.3s ease, opacity 0.5s ease, transform 0.5s ease, box-shadow 0.3s ease; overflow: hidden; }
-.download-item:hover { background: #FAFAF7; box-shadow: var(--shadow-1); }
+.download-item:hover { background: #FAFAF7; box-shadow: var(--shadow-1); border-color: rgba(30,58,47,0.35); }
 .download-item.open { background: var(--paper); box-shadow: var(--shadow-2); border-color: var(--gold); }
 .download-item.hiding { opacity: 0; transform: translateY(8px); pointer-events: none; height: 0; padding: 0; border-color: transparent; overflow: hidden; margin: 0; }
 
@@ -169,8 +183,9 @@ nav.main-nav a:hover, nav.main-nav a.current-menu-item { color: var(--ink); text
 /* Filtype badge */
 .download-badge { display: inline-flex; align-items: center; justify-content: center; font-size: var(--fs-label); font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; padding: 0.3rem 0.6rem; border-radius: var(--radius); flex-shrink: 0; background: var(--cream); color: var(--muted); border: 1px solid var(--border); }
 .download-badge.pdf { color: var(--muted); border-color: var(--border); background: transparent; }
-.download-badge.doc { color: #2471A3; border-color: #C4D8E8; background: #F4F8FD; }
-.download-badge.pptx { color: #C0612B; border-color: #E8D4C4; background: #FDF8F4; }
+/* Filtypene i temaets palett */
+.download-badge.doc { color: var(--forest); border-color: rgba(30,58,47,0.25); background: rgba(30,58,47,0.06); }
+.download-badge.pptx { color: var(--gold-ink); border-color: rgba(184,150,90,0.45); background: rgba(184,150,90,0.1); }
 
 .download-title { font-family: 'Playfair Display', serif; font-size: 1.05rem; font-weight: 400; line-height: 1.3; color: var(--ink); flex: 1; min-width: 0; transition: color var(--dur); }
 .download-item:hover .download-title, .download-item.open .download-title { color: var(--forest); }
@@ -202,6 +217,9 @@ nav.main-nav a:hover, nav.main-nav a.current-menu-item { color: var(--ink); text
 .apps-list, .projects-list { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); border-left: 1px solid var(--border); }
 .app-item, .project-item { position: relative; display: flex; flex-direction: column; gap: 1.25rem; padding: 2rem; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); transition: background var(--dur), opacity 0.7s ease, transform 0.7s ease; }
 .app-item:hover, .project-item:hover, .app-item:focus-within, .project-item:focus-within { background: var(--cream); }
+/* Samme gull linje som innleggskortene */
+.app-item::before, .project-item::before { content: ''; position: absolute; top: -1px; left: 0; right: 0; height: 2px; background: var(--gold); transform: scaleX(0); transform-origin: left; transition: transform 0.45s cubic-bezier(0.23, 1, 0.32, 1); z-index: 2; }
+.app-item:hover::before, .project-item:hover::before, .app-item:focus-within::before, .project-item:focus-within::before { transform: scaleX(1); }
 .app-item.hiding, .app-item.over-limit, .app-featured.hiding { display: none; }
 .app-media { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: var(--cream); display: flex; align-items: center; justify-content: center; }
 .app-media > img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.4s ease; }
@@ -212,7 +230,8 @@ nav.main-nav a:hover, nav.main-nav a.current-menu-item { color: var(--ink); text
 .app-media .app-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .app-item:hover .app-icon, .app-item:hover .app-thumb, .project-item:hover .project-icon { transform: scale(1.05); }
 .app-media .app-play { position: absolute; z-index: 2; right: 1rem; bottom: 1rem; width: 48px; height: 48px; border-radius: 50%; border: none; background: var(--forest); color: #fff; font-size: 0.95rem; padding-left: 3px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background var(--dur), transform var(--dur); }
-.app-media .app-play:hover, .app-media .app-play:focus-visible { background: var(--gold); transform: scale(1.08); }
+/* Mørk ved peking: hvit på gull ga for lav kontrast */
+.app-media .app-play:hover, .app-media .app-play:focus-visible { background: var(--ink); transform: scale(1.08); }
 .app-body { display: flex; flex-direction: column; flex: 1; }
 .app-card-link { color: inherit; text-decoration: none; }
 .app-card-link::after { content: ''; position: absolute; inset: 0; z-index: 1; }
@@ -255,7 +274,7 @@ nav.main-nav a:hover, nav.main-nav a.current-menu-item { color: var(--ink); text
 .pub-year-group { display: grid; grid-template-columns: 160px 1fr; gap: 2rem; border-bottom: 1px solid var(--border); }
 .publications-section > .pub-year-group:first-child { border-top: 1px solid var(--border); }
 .pub-year-group[hidden] { display: none; }
-.pub-year { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 400; letter-spacing: -0.02em; color: var(--muted); padding-top: 1.75rem; align-self: start; line-height: 1; }
+.pub-year { font-family: 'Playfair Display', serif; font-size: 2.4rem; font-style: italic; font-weight: 400; letter-spacing: -0.02em; color: var(--gold-ink); padding-top: 1.75rem; align-self: start; line-height: 1; }
 .pub-year-group .pub-item { margin: 0; padding: 1.75rem 1.5rem; }
 .pub-year-group .pub-item:first-child { border-top: none; }
 .pub-year-group .pub-item:last-child { border-bottom: none; }
@@ -287,17 +306,19 @@ nav.main-nav a:hover, nav.main-nav a.current-menu-item { color: var(--ink); text
 .podcast-item { display: grid; grid-template-columns: auto 1fr; gap: 0 1.5rem; align-items: center; padding: 1.5rem 1rem; border-bottom: 1px solid var(--border); transition: background var(--dur); }
 .podcast-item:hover, .podcast-item.playing { background: var(--cream); }
 .podcast-play { width: 48px; height: 48px; border-radius: 50%; border: none; background: var(--forest); color: #fff; font-size: 0.95rem; padding-left: 3px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background var(--dur), transform var(--dur); }
-.podcast-play:hover, .podcast-play:focus-visible { background: var(--gold); transform: scale(1.08); }
+.podcast-play:hover, .podcast-play:focus-visible { background: var(--ink); transform: scale(1.08); }
 .podcast-item.playing .podcast-play { background: var(--ink); padding-left: 0; }
 .podcast-title { font-family: 'Playfair Display', serif; font-size: 1.15rem; font-weight: 400; line-height: 1.35; color: var(--ink); }
 .podcast-item:hover .podcast-title { color: var(--forest); }
 .podcast-player { grid-column: 1 / -1; }
-.podcast-player iframe { display: block; width: 100%; border: 0; border-radius: 12px; margin-top: 1.25rem; }
+.podcast-player iframe { display: block; width: 100%; border: 0; border-radius: var(--radius); margin-top: 1.25rem; }
 
 .about-section { max-width: var(--max-w); margin: 0 auto; padding: 5rem 3rem 8rem; }
 .about-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 6rem; align-items: start; }
 .about-body { max-width: 700px; }
-.about-body p { font-size: 1.05rem; line-height: 1.9; color: var(--ink); margin-bottom: 1.75rem; font-weight: 300; }
+.about-body p { font-size: 1.05rem; line-height: 1.9; color: var(--ink); margin-bottom: 1.75rem; }
+/* Første avsnitt som ingress (Om og vanlige sider) */
+.about-body > p:first-child { font-family: 'Playfair Display', serif; font-size: 1.4rem; line-height: 1.6; font-weight: 400; color: var(--ink); margin-bottom: 2.25rem; }
 .about-body h2 { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 400; line-height: 1.25; margin: 3rem 0 1.25rem; color: var(--ink); }
 .about-body a { color: var(--forest); text-decoration: underline; text-underline-offset: 3px; transition: color var(--dur); }
 .about-body a:hover { color: var(--gold-ink); }
@@ -353,6 +374,15 @@ nav.main-nav a:hover, nav.main-nav a.current-menu-item { color: var(--ink); text
 .article-body a { color: var(--forest); text-decoration: underline; text-underline-offset: 3px; transition: color var(--dur); }
 .article-body a:hover { color: var(--gold-ink); }
 .article-body hr { border: none; border-top: 1px solid var(--border); margin: 3rem 0; }
+.article-body img, .article-body video, .article-body iframe { max-width: 100%; height: auto; }
+.article-body figure { margin: 2.5rem 0; }
+.article-body figcaption, .article-body .wp-caption-text { font-size: var(--fs-label); color: var(--muted); letter-spacing: 0.04em; font-style: italic; margin-top: 0.75rem; }
+.article-body code { font-size: 0.9em; background: var(--cream); padding: 0.1em 0.35em; border-radius: var(--radius); }
+.article-body pre { background: var(--ink); color: var(--paper); padding: 1.5rem; margin: 2rem 0; overflow-x: auto; border-radius: var(--radius); line-height: 1.6; }
+.article-body pre code { background: none; padding: 0; color: inherit; }
+.article-body table { width: 100%; border-collapse: collapse; margin: 2rem 0; font-size: 0.95rem; }
+.article-body th, .article-body td { text-align: left; padding: 0.75rem 1rem; border-bottom: 1px solid var(--border); }
+.article-body th { font-weight: 500; color: var(--ink); border-bottom-color: var(--ink); }
 
 .article-sidebar { position: sticky; top: 80px; display: flex; flex-direction: column; gap: 2.5rem; }
 .sidebar-block { border-top: 1px solid var(--border); padding-top: 1.5rem; }
@@ -370,7 +400,8 @@ nav.main-nav a:hover, nav.main-nav a.current-menu-item { color: var(--ink); text
 .post-nav-item:hover { background: var(--cream); }
 .post-nav-item:first-child { border-right: 1px solid var(--border); }
 .post-nav-direction { font-size: var(--fs-label); letter-spacing: 0.25em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
-.post-nav-title { font-family: 'Playfair Display', serif; font-size: 1.05rem; font-weight: 400; color: var(--ink); line-height: 1.35; }
+.post-nav-title { font-family: 'Playfair Display', serif; font-size: 1.05rem; font-weight: 400; color: var(--ink); line-height: 1.35; transition: color var(--dur); }
+.post-nav-item:hover .post-nav-title { color: var(--forest); }
 .post-nav-item.next { text-align: right; }
 
 .pagination { max-width: var(--max-w); margin: 0 auto; padding: 3rem 3rem 6rem; display: flex; justify-content: center; gap: 0.5rem; }
@@ -378,12 +409,26 @@ nav.main-nav a:hover, nav.main-nav a.current-menu-item { color: var(--ink); text
 .pagination a:hover { border-color: var(--forest); color: var(--forest); }
 .pagination .current { background: var(--forest); color: #fff; border-color: var(--forest); }
 
+/* Søkefelt (404 og tomt søk) */
+.empty-state { max-width: var(--max-w); margin: 0 auto; padding: 4rem 3rem 8rem; }
+.search-form { display: flex; max-width: 520px; border-bottom: 1px solid var(--ink); }
+.search-form label { flex: 1; }
+.search-field { width: 100%; background: none; border: 0; font: inherit; font-size: 1.1rem; padding: 0.9rem 0; color: var(--ink); }
+.search-field:focus { outline: none; }
+.search-form:focus-within { border-bottom-color: var(--gold-ink); box-shadow: 0 1px 0 var(--gold-ink); }
+.search-submit { background: none; border: 0; cursor: pointer; font-family: 'Outfit', sans-serif; font-size: var(--fs-label); font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--forest); padding: 0 0 0 1.5rem; }
+.search-submit:hover { color: var(--gold-ink); }
+.empty-state-links { margin-top: 2.5rem; display: flex; flex-wrap: wrap; gap: 0.4rem 2rem; font-size: var(--fs-label); letter-spacing: 0.15em; text-transform: uppercase; }
+.empty-state-links a { color: var(--forest); text-underline-offset: 4px; }
+.empty-state-links a:hover { color: var(--gold-ink); }
+.empty-state .page-intro { margin-bottom: 2rem; }
+
 /* Informasjonskapselbanneret (utvidelse fra one.com) i temaets stil. ID-en trengs for å slå utvidelsens egne regler. */
 #oc_cb_wrapper.oc_cb_wrapper { background: var(--paper); color: var(--ink); opacity: 1; border-top: 1px solid var(--border); box-shadow: 0 -6px 24px rgba(14,14,12,0.06); min-height: 0; padding: 1.25rem 3rem; }
 #oc_cb_wrapper .oc_cb_content { width: 100%; max-width: var(--max-w); display: flex; align-items: center; justify-content: space-between; gap: 2rem; }
 #oc_cb_wrapper .oc_cb_text, #oc_cb_wrapper .oc_cb_btn_wrap { width: auto; }
 #oc_cb_wrapper .oc_cb_btn_wrap { flex-shrink: 0; }
-#oc_cb_wrapper p { font-family: 'Outfit', sans-serif; font-size: 0.85rem; font-weight: 300; line-height: 1.6; color: var(--muted); max-width: 70ch; }
+#oc_cb_wrapper p { font-family: 'Outfit', sans-serif; font-size: 0.85rem; line-height: 1.6; color: var(--muted); max-width: 70ch; }
 #oc_cb_wrapper p a { color: var(--forest); text-decoration: underline; text-underline-offset: 3px; }
 #oc_cb_wrapper #oc_cb_btn { font-family: 'Outfit', sans-serif; font-size: var(--fs-label); font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; line-height: 1; color: var(--forest); background: none; border: 1px solid var(--forest); border-radius: var(--radius); padding: 0.85rem 1.75rem; max-width: none; transition: background var(--dur), color var(--dur); }
 #oc_cb_wrapper #oc_cb_btn:hover, #oc_cb_wrapper #oc_cb_btn:focus-visible { background: var(--forest); color: #fff; }
@@ -395,9 +440,9 @@ nav.main-nav a:hover, nav.main-nav a.current-menu-item { color: var(--ink); text
   #oc_cb_wrapper #oc_cb_btn { width: 100%; }
 }
 
-footer { background: #2B3A33; /* Dempet grønn, roligere mot papiret */ color: rgba(255,255,255,0.7); padding: 2rem 2rem 1rem; }
-.footer-top { max-width: var(--max-w); margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 3rem; padding-bottom: 2rem; border-bottom: 1px solid rgba(255,255,255,0.1); }
-.footer-logo { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #fff; margin-bottom: 1rem; display: block; text-decoration: none; }
+footer { background: var(--footer-bg); border-top: 3px solid var(--gold); color: rgba(255,255,255,0.7); padding: 4rem 2rem 1.5rem; }
+.footer-top { max-width: var(--max-w); margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 4rem; padding-bottom: 3rem; border-bottom: 1px solid rgba(255,255,255,0.1); }
+.footer-logo { font-family: 'Playfair Display', serif; font-size: 1.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #fff; margin-bottom: 1rem; display: block; text-decoration: none; }
 .footer-desc { font-size: 0.85rem; line-height: 1.8; max-width: 320px; }
 .footer-logo-img { display: block; width: 120px; height: auto; margin-top: 1.25rem; border-radius: 14px; object-fit: contain; }
 .footer-col-title { font-size: var(--fs-label); letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold-light); font-weight: 500; margin-bottom: 1.5rem; }
@@ -438,37 +483,27 @@ footer { background: #2B3A33; /* Dempet grønn, roligere mot papiret */ color: r
   .archive-section { grid-template-columns: 120px 1fr; gap: 3rem; }
   .page-header-inner { grid-template-columns: 1fr; gap: 2rem; }
 }
-/* Mobilmeny aapen tilstand */
-nav.main-nav.open {
-  display: flex;
-  flex-direction: column;
-  position: fixed;
-  top: 60px;
-  left: 0;
-  right: 0;
-  /* backdrop-filter paa headeren gjor den til containing block for fixed, saa bottom:0 virker ikke. Bruk eksplisitt hoyde. */
-  height: calc(100vh - 60px);
-  height: calc(100dvh - 60px);
-  overflow-y: auto;
-  background: var(--paper);
-  padding: 3rem 1.5rem;
-  gap: 2rem;
-  z-index: 99;
-  border-top: 1px solid var(--border);
-}
-nav.main-nav.open a {
-  font-size: 1rem;
-  letter-spacing: 0.12em;
-  color: var(--ink);
-}
 .menu-toggle.open span:nth-child(1) { transform: rotate(45deg) translate(4px, 4px); }
 .menu-toggle.open span:nth-child(2) { opacity: 0; }
 .menu-toggle.open span:nth-child(3) { transform: rotate(-45deg) translate(4px, -4px); }
+@keyframes menuIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
 
 @media (max-width: 640px) {
   #site-header { padding: 0 1.5rem; }
   nav.main-nav { display: none; }
   .menu-toggle { display: block; }
+  /* Mobilmeny, åpen tilstand. backdrop-filter på headeren gjør den til containing block for fixed, så bottom: 0 virker ikke. Derfor eksplisitt høyde. */
+  nav.main-nav.open { display: flex; flex-direction: column; align-items: stretch; gap: 0; position: fixed; top: 60px; left: 0; right: 0; height: calc(100vh - 60px); height: calc(100dvh - 60px); overflow-y: auto; overscroll-behavior: contain; background: var(--paper); padding: 1.5rem 1.5rem 3rem; z-index: 99; border-top: 1px solid var(--border); }
+  nav.main-nav.open a { display: flex; align-items: center; gap: 1rem; padding: 1.1rem 0; border-bottom: 1px solid var(--border); font-family: 'Playfair Display', serif; font-size: 1.75rem; font-weight: 400; letter-spacing: -0.01em; line-height: 1.2; text-transform: none; color: var(--ink); text-decoration: none; animation: menuIn 0.45s cubic-bezier(0.23, 1, 0.32, 1) both; }
+  nav.main-nav.open a:hover { text-decoration: none; color: var(--forest); }
+  nav.main-nav.open a.current-menu-item { color: var(--forest); font-style: italic; text-decoration: none; }
+  nav.main-nav.open a.current-menu-item::before { content: ''; width: 24px; height: 1.5px; background: var(--gold); flex-shrink: 0; }
+  nav.main-nav.open a:nth-child(2) { animation-delay: 0.04s; }
+  nav.main-nav.open a:nth-child(3) { animation-delay: 0.08s; }
+  nav.main-nav.open a:nth-child(4) { animation-delay: 0.12s; }
+  nav.main-nav.open a:nth-child(5) { animation-delay: 0.16s; }
+  nav.main-nav.open a:nth-child(n+6) { animation-delay: 0.2s; }
+  body.menu-open { overflow: hidden; }
   .hero-text { padding: 5rem 1.5rem 4rem; }
   .featured { padding: 4rem 1.5rem; }
   .posts-grid { grid-template-columns: 1fr; padding: 0 1.5rem; }
@@ -484,7 +519,7 @@ nav.main-nav.open a {
   .year-btn { font-size: 1.5rem; line-height: 50px; height: 50px; }
   .year-btn.active { font-size: 1.8rem; }
   .footer-top { grid-template-columns: 1fr; gap: 2.5rem; }
-  footer { padding: 3rem 1.5rem 2rem; }
+  footer { padding: 3rem 1.5rem 1.5rem; }
   .breadcrumb-inner, .article-header, .article-image-inner, .article-layout, .post-nav-item { padding-left: 1.5rem; padding-right: 1.5rem; }
   .post-nav-inner { grid-template-columns: 1fr; }
   .post-nav-item:first-child { border-right: none; border-bottom: 1px solid var(--border); }
@@ -501,12 +536,14 @@ nav.main-nav.open a {
   .download-cover { width: 36px; height: 48px; }
   .pub-item { grid-template-columns: 1fr auto !important; padding: 1.5rem 1rem; margin: 0 -1rem; }
   .pub-year-group { grid-template-columns: 1fr; gap: 0; }
-  .pub-year { font-size: 1.6rem; padding-top: 1.5rem; }
+  .pub-year { font-size: 1.8rem; padding-top: 1.5rem; }
   .pub-year-group .pub-item { padding: 1.25rem 0; }
   .podcast-item { padding: 1.25rem 0.5rem; gap: 0 1rem; }
   .pub-thumb { display: none; }
   .filter-inner { padding: 0 1.5rem; overflow-x: auto; }
   .about-sidebar { grid-template-columns: 1fr; }
+  .about-body > p:first-child { font-size: 1.2rem; }
+  .empty-state { padding: 3rem 1.5rem 6rem; }
 }
 
 /* ========================================
@@ -554,85 +591,5 @@ footer :focus-visible, .video-modal :focus-visible, .hero-portrait :focus-visibl
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
   .js .reveal { opacity: 1; transform: none; }
+  .post-card:hover .post-card-img img, .post-card:focus-within .post-card-img img { transform: none; }
 }
-
-/* ========================================
-   VISUELT LØFT (fase 3)
-   ======================================== */
-::selection { background: var(--forest); color: var(--paper); }
-h1, h2, h3, .hero-headline, .featured-title, .article-title, .post-card-title { text-wrap: balance; }
-.article-body p, .about-body p, .featured-excerpt, .hero-sub { text-wrap: pretty; }
-
-/* Hero: hovedhandlingen blir en fylt knapp */
-.hero .hero-cta { background: var(--gold); color: var(--ink); border: 0; border-radius: var(--radius); padding: 1rem 1.75rem; transition: background var(--dur), gap var(--dur); }
-.hero .hero-cta:hover { background: var(--ink); color: #fff; gap: 1.25rem; }
-
-/* Kort: gull linje over kortet og lett bildezoom ved peking og fokus */
-.post-card::before { content: ''; position: absolute; top: -1px; left: 0; right: 0; height: 2px; background: var(--gold); transform: scaleX(0); transform-origin: left; transition: transform 0.45s cubic-bezier(0.23, 1, 0.32, 1); }
-.post-card:hover::before, .post-card:focus-within::before { transform: scaleX(1); }
-.post-card:hover .post-card-img img, .post-card:focus-within .post-card-img img { transform: scale(1.04); }
-
-/* Artikkel */
-.article-body img, .article-body video, .article-body iframe { max-width: 100%; height: auto; }
-.article-body figure { margin: 2.5rem 0; }
-.article-body figcaption, .article-body .wp-caption-text { font-size: var(--fs-label); color: var(--muted); letter-spacing: 0.04em; font-style: italic; margin-top: 0.75rem; }
-.article-body code { font-size: 0.9em; background: var(--cream); padding: 0.1em 0.35em; border-radius: var(--radius); }
-.article-body pre { background: var(--ink); color: var(--paper); padding: 1.5rem; margin: 2rem 0; overflow-x: auto; border-radius: var(--radius); line-height: 1.6; }
-.article-body pre code { background: none; padding: 0; color: inherit; }
-.article-body table { width: 100%; border-collapse: collapse; margin: 2rem 0; font-size: 0.95rem; }
-.article-body th, .article-body td { text-align: left; padding: 0.75rem 1rem; border-bottom: 1px solid var(--border); }
-.article-body th { font-weight: 500; color: var(--ink); border-bottom-color: var(--ink); }
-.post-nav-item .post-nav-title { transition: color var(--dur); }
-.post-nav-item:hover .post-nav-title { color: var(--forest); }
-
-/* Footer */
-footer { border-top: 3px solid var(--gold); padding: 4rem 2rem 1.5rem; }
-.footer-top { gap: 4rem; padding-bottom: 3rem; }
-.footer-logo { font-size: 1.75rem; }
-.footer-bottom { margin-top: 2rem; }
-
-/* Søkefelt (404 og tomt søk) */
-.empty-state { max-width: var(--max-w); margin: 0 auto; padding: 4rem 3rem 8rem; }
-.search-form { display: flex; max-width: 520px; border-bottom: 1px solid var(--ink); }
-.search-form label { flex: 1; }
-.search-field { width: 100%; background: none; border: 0; font: inherit; font-size: 1.1rem; font-weight: 300; padding: 0.9rem 0; color: var(--ink); }
-.search-field:focus { outline: none; }
-.search-form:focus-within { border-bottom-color: var(--gold-ink); box-shadow: 0 1px 0 var(--gold-ink); }
-.search-submit { background: none; border: 0; cursor: pointer; font-family: 'Outfit', sans-serif; font-size: var(--fs-label); font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--forest); padding: 0 0 0 1.5rem; }
-.search-submit:hover { color: var(--gold-ink); }
-.empty-state-links { margin-top: 2.5rem; display: flex; flex-wrap: wrap; gap: 0.4rem 2rem; font-size: var(--fs-label); letter-spacing: 0.15em; text-transform: uppercase; }
-.empty-state-links a { color: var(--forest); text-underline-offset: 4px; }
-.empty-state-links a:hover { color: var(--gold-ink); }
-@media (max-width: 640px) { .empty-state { padding: 3rem 1.5rem 6rem; } footer { padding: 3rem 1.5rem 1.5rem; } }
-@media (prefers-reduced-motion: reduce) { .post-card:hover .post-card-img img, .post-card:focus-within .post-card-img img { transform: none; } }
-.empty-state .page-intro { margin-bottom: 2rem; }
-
-/* ========================================
-   UNDERSIDER (fase 3b)
-   ======================================== */
-/* Filterlinje: samme halvgjennomsiktige papir som headeren, og ruller sidelengs på små skjermer */
-.filter-bar { background: rgba(248,244,238,0.92); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
-.filter-inner { scrollbar-width: none; }
-.filter-inner::-webkit-scrollbar { display: none; }
-.filter-btn { white-space: nowrap; }
-
-/* Filtypene i temaets palett i stedet for blått og oransje */
-.download-badge.doc { color: var(--forest); border-color: rgba(30,58,47,0.25); background: rgba(30,58,47,0.06); }
-.download-badge.pptx { color: var(--gold-ink); border-color: rgba(184,150,90,0.45); background: rgba(184,150,90,0.1); }
-.download-item:hover { border-color: rgba(30,58,47,0.35); }
-
-/* Spill av-knapper: hvit på gull ga for lav kontrast, så hover blir mørk */
-.app-media .app-play:hover, .app-media .app-play:focus-visible, .podcast-play:hover, .podcast-play:focus-visible { background: var(--ink); }
-
-/* Apper og prosjekter: samme gull linje som innleggskortene */
-.app-item::before, .project-item::before { content: ''; position: absolute; top: -1px; left: 0; right: 0; height: 2px; background: var(--gold); transform: scaleX(0); transform-origin: left; transition: transform 0.45s cubic-bezier(0.23, 1, 0.32, 1); z-index: 2; }
-.app-item:hover::before, .project-item:hover::before, .app-item:focus-within::before, .project-item:focus-within::before { transform: scaleX(1); }
-
-/* Publikasjoner og podkast */
-.pub-year { color: var(--gold-ink); font-size: 2.4rem; font-style: italic; }
-.podcast-player iframe { border-radius: var(--radius); }
-
-/* Om og vanlige sider: første avsnitt som ingress */
-.about-body > p:first-child { font-family: 'Playfair Display', serif; font-size: 1.4rem; line-height: 1.6; font-weight: 400; color: var(--ink); margin-bottom: 2.25rem; }
-@media (max-width: 640px) { .about-body > p:first-child { font-size: 1.2rem; } .pub-year { font-size: 1.8rem; } }
-@media (prefers-reduced-motion: reduce) { .app-item::before, .project-item::before { transition: none; } }
