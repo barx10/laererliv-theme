@@ -20,7 +20,14 @@ document.addEventListener('DOMContentLoaded', function () {
       menuToggle.classList.toggle('open', open);
       mainNav.classList.toggle('open', open);
       menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      // Siden bak skal ikke rulle mens menyen er åpen
+      document.body.classList.toggle('menu-open', open);
     };
+    // Lukk menyen hvis vinduet blir bredt nok til vanlig meny
+    var mobilMeny = window.matchMedia('(max-width: 640px)');
+    var lukkVedBredde = function () { if (!mobilMeny.matches) setMenu(false); };
+    if (mobilMeny.addEventListener) mobilMeny.addEventListener('change', lukkVedBredde);
+    else if (mobilMeny.addListener) mobilMeny.addListener(lukkVedBredde);
     menuToggle.addEventListener('click', function () {
       setMenu(!mainNav.classList.contains('open'));
     });
