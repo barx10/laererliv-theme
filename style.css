@@ -446,7 +446,10 @@ nav.main-nav.open {
   top: 60px;
   left: 0;
   right: 0;
-  bottom: 0;
+  /* backdrop-filter paa headeren gjor den til containing block for fixed, saa bottom:0 virker ikke. Bruk eksplisitt hoyde. */
+  height: calc(100vh - 60px);
+  height: calc(100dvh - 60px);
+  overflow-y: auto;
   background: var(--paper);
   padding: 3rem 1.5rem;
   gap: 2rem;
