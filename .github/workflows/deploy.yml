@@ -21,11 +21,27 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    # En vellykket opplasting tar under ett minutt. Uten grense kan en hengende tilkobling stå i seks timer.
+    timeout-minutes: 10
+    env:
+      # Brukes i alle lftp-kall. Standarden i lftp er 1000 forsøk, så grensene må settes her.
+      LFTP_OPPSETT: "set sftp:auto-confirm yes; set net:timeout 20; set net:max-retries 3; set net:reconnect-interval-base 10; set net:reconnect-interval-multiplier 1;"
     steps:
       - uses: actions/checkout@v5
 
       - name: Installer lftp
         run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+
+      - name: Sjekk kontakten med serveren
+        env:
+          SFTP_HOST: ${{ secrets.SFTP_HOST }}
+          SFTP_USER: ${{ secrets.SFTP_USER }}
+          LFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
+        run: |
+          if ! lftp -c "$LFTP_OPPSETT open --env-password -u \"$SFTP_USER\" \"sftp://$SFTP_HOST\"; cls -1 >/dev/null"; then
+            echo "::error::Får ikke logget inn på SFTP-serveren. Se feilmeldingen over (nettverk, vertsnavn eller passord). Ved nettverksfeil: kjør jobben på nytt."
+            exit 1
+          fi
 
       - name: Sjekk at temamappen finnes på serveren
         env:
@@ -34,9 +50,9 @@ jobs:
           LFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
           SFTP_REMOTE_DIR: ${{ secrets.SFTP_REMOTE_DIR }}
         run: |
-          if ! lftp -c "set sftp:auto-confirm yes; set net:max-retries 2; open --env-password -u \"$SFTP_USER\" \"sftp://$SFTP_HOST\"; cd \"$SFTP_REMOTE_DIR\""; then
+          if ! lftp -c "$LFTP_OPPSETT open --env-password -u \"$SFTP_USER\" \"sftp://$SFTP_HOST\"; cd \"$SFTP_REMOTE_DIR\""; then
             echo "::error::Fant ikke mappen SFTP_REMOTE_DIR på serveren. Leter etter temamapper:"
-            sftp_cmd() { lftp -c "set sftp:auto-confirm yes; open --env-password -u \"$SFTP_USER\" \"sftp://$SFTP_HOST\"; $1" 2>&1 || true; }
+            sftp_cmd() { lftp -c "$LFTP_OPPSETT open --env-password -u \"$SFTP_USER\" \"sftp://$SFTP_HOST\"; $1" 2>&1 || true; }
             echo "--- Innhold i innloggingsmappen:"; sftp_cmd "cls -1"
             # Mappene på one.com er snarveier, så vi lister nivå for nivå med skråstrek bakerst
             for a in $(sftp_cmd "cls -1 webroots/" | sed -e 's#[@/]$##' -e 's#.*/##'); do
@@ -61,7 +77,7 @@ jobs:
           SFTP_REMOTE_DIR: ${{ secrets.SFTP_REMOTE_DIR }}
         # Ingen sletting på serveren: filer som fjernes fra repoet blir liggende til de slettes manuelt.
         run: |
-          lftp -c "set sftp:auto-confirm yes; set net:max-retries 2; \
+          lftp -c "$LFTP_OPPSETT \
             open --env-password -u \"$SFTP_USER\" \"sftp://$SFTP_HOST\"; \
             mirror --reverse --verbose --parallel=4 \
               --exclude '^\.git/' --exclude '^\.github/' \
