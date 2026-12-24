@@ -3,7 +3,7 @@ Theme Name: Laererliv
 Theme URI: https://laererliv.no
 Author: Kenneth Bareksten
 Description: Skreddersydd tema for Laererliv. Fra klasserom til storsamfunn.
-Version: 1.6.0
+Version: 1.6.1
 Requires at least: 6.0
 Tested up to: 6.7
 Requires PHP: 7.4
@@ -150,7 +150,7 @@ nav.main-nav a:hover, nav.main-nav a.current-menu-item { color: var(--ink); text
 .page-eyebrow { font-size: var(--fs-label); letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold-ink); font-weight: 500; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 1rem; }
 .page-eyebrow::before { content: ''; width: 32px; height: 1px; background: var(--gold); }
 .page-title { font-family: 'Playfair Display', serif; font-size: clamp(3rem, 5vw, 5rem); font-weight: 400; line-height: 1.05; letter-spacing: -0.02em; }
-.page-title em { font-style: italic; color: var(--gold-display); }
+.page-title em { font-style: normal; } /* Kursivordet brukes bare på forsiden */
 .page-intro { font-size: 1rem; line-height: 1.85; color: var(--muted); max-width: 480px; align-self: end; padding-bottom: 0.25rem; }
 .page-intro a { color: var(--forest); text-decoration: underline; text-underline-offset: 3px; transition: color var(--dur); }
 .page-intro a:hover { color: var(--gold-ink); }
