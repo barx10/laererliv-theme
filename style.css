@@ -3,7 +3,7 @@ Theme Name: Laererliv
 Theme URI: https://laererliv.no
 Author: Kenneth Bareksten
 Description: Skreddersydd tema for Laererliv. Fra klasserom til storsamfunn.
-Version: 1.6.2
+Version: 1.7.0
 Requires at least: 6.0
 Tested up to: 6.7
 Requires PHP: 7.4
@@ -57,6 +57,16 @@ nav.main-nav a { font-size: var(--fs-label); font-weight: 500; letter-spacing: 0
 nav.main-nav a:hover, nav.main-nav a.current-menu-item { color: var(--ink); text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 1.5px; text-underline-offset: 8px; }
 .menu-toggle { display: none; background: none; border: none; cursor: pointer; padding: 0.5rem; min-width: 44px; min-height: 44px; }
 .menu-toggle span { display: block; width: 22px; height: 1.5px; background: var(--ink); margin: 5px 0; transition: 0.3s; }
+
+/* Søk i headeren (<details>, virker uten JavaScript) */
+nav.main-nav { margin-left: auto; }
+.header-sok { margin-left: 1.5rem; }
+.header-sok summary { list-style: none; display: grid; place-items: center; width: 44px; height: 44px; cursor: pointer; color: var(--ink); transition: color var(--dur); }
+.header-sok summary::-webkit-details-marker { display: none; }
+.header-sok summary:hover, .header-sok[open] summary { color: var(--gold-ink); }
+.header-sok summary:focus-visible { outline: 2px solid var(--gold); outline-offset: -4px; }
+.header-sok-panel { position: absolute; top: 60px; left: 0; right: 0; background: var(--paper); border-bottom: 1px solid var(--border); box-shadow: 0 12px 24px rgba(0,0,0,0.06); padding: 2rem 3rem 2.25rem; display: grid; justify-items: center; gap: 1.5rem; }
+.header-sok-panel .search-form, .header-sok-panel .tema-lenker { width: 100%; max-width: 640px; }
 
 .hero { padding-top: 60px; min-height: 92vh; display: grid; grid-template-columns: 1fr 1fr; position: relative; overflow: hidden; }
 .hero-text { padding: 8rem 4rem 6rem 3rem; display: flex; flex-direction: column; justify-content: center; }
@@ -424,6 +434,13 @@ nav.main-nav a:hover, nav.main-nav a.current-menu-item { color: var(--ink); text
 .empty-state-links a:hover { color: var(--gold-ink); }
 .empty-state .page-intro { margin-bottom: 2rem; }
 
+/* Temaer i søket */
+.tema-lenker { display: flex; flex-wrap: wrap; gap: 0.6rem 1.5rem; }
+.tema-lenker a { font-size: 0.9rem; color: var(--forest); text-decoration: underline; text-decoration-color: var(--border); text-underline-offset: 4px; padding: 0.2rem 0; }
+.tema-lenker a:hover { color: var(--gold-ink); text-decoration-color: currentColor; }
+.empty-state .tema-lenker { margin-top: 2.5rem; }
+.sok-temaer { max-width: var(--max-w); margin: 0 auto 2rem; padding: 0 3rem; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.6rem 1rem; font-size: 0.9rem; color: var(--muted); }
+
 /* Informasjonskapselbanneret (utvidelse fra one.com) i temaets stil. ID-en trengs for å slå utvidelsens egne regler. */
 #oc_cb_wrapper.oc_cb_wrapper { background: var(--paper); color: var(--ink); opacity: 1; border-top: 1px solid var(--border); box-shadow: 0 -6px 24px rgba(14,14,12,0.06); min-height: 0; padding: 1.25rem 3rem; }
 #oc_cb_wrapper .oc_cb_content { width: 100%; max-width: var(--max-w); display: flex; align-items: center; justify-content: space-between; gap: 2rem; }
@@ -473,6 +490,10 @@ footer { background: var(--footer-bg); border-top: 3px solid var(--gold); color:
   .about-sidebar { position: static; display: grid; grid-template-columns: 200px 1fr; gap: 3rem; }
 }
 @media (max-width: 1024px) {
+  #site-header { padding: 0 1.5rem; }
+  nav.main-nav { gap: 1.1rem; }
+  nav.main-nav a { letter-spacing: 0.06em; }
+  .header-sok { margin-left: 0.5rem; }
   .hero { grid-template-columns: 1fr; min-height: auto; }
   .hero-portrait { height: auto; max-height: none; }
   .hero-portrait-img { height: auto; object-fit: initial; object-position: initial; }
@@ -492,7 +513,10 @@ footer { background: var(--footer-bg); border-top: 3px solid var(--gold); color:
 @media (max-width: 640px) {
   #site-header { padding: 0 1.5rem; }
   nav.main-nav { display: none; }
-  .menu-toggle { display: block; }
+  .menu-toggle { display: block; order: 2; }
+  .header-sok { order: 1; margin-left: auto; }
+  .header-sok-panel { padding: 1.5rem 1.5rem 1.75rem; }
+  .sok-temaer { padding: 0 1.5rem; }
   /* Mobilmeny, åpen tilstand. backdrop-filter på headeren gjør den til containing block for fixed, så bottom: 0 virker ikke. Derfor eksplisitt høyde. */
   nav.main-nav.open { display: flex; flex-direction: column; align-items: stretch; gap: 0; position: fixed; top: 60px; left: 0; right: 0; height: calc(100vh - 60px); height: calc(100dvh - 60px); overflow-y: auto; overscroll-behavior: contain; background: var(--paper); padding: 1.5rem 1.5rem 3rem; z-index: 99; border-top: 1px solid var(--border); }
   nav.main-nav.open a { display: flex; align-items: center; gap: 1rem; padding: 1.1rem 0; border-bottom: 1px solid var(--border); font-family: 'Playfair Display', serif; font-size: 1.75rem; font-weight: 400; letter-spacing: -0.01em; line-height: 1.2; text-transform: none; color: var(--ink); text-decoration: none; animation: menuIn 0.45s cubic-bezier(0.23, 1, 0.32, 1) both; }
@@ -565,7 +589,7 @@ footer { background: var(--footer-bg); border-top: 3px solid var(--gold); color:
   @page { margin: 2cm 2.2cm; }
   html, body { background: #fff !important; color: #000; font-size: 11pt; }
   body::before { display: none; }
-  #site-header, footer, .menu-toggle, .main-nav, .breadcrumb, .read-progress, .article-sidebar, .post-nav,
+  #site-header, footer, .menu-toggle, .main-nav, .header-sok, .breadcrumb, .read-progress, .article-sidebar, .post-nav,
   .share-btn, .filter-bar, #oc_cb_wrapper, .year-wheel-wrapper, .app-play, .video-modal { display: none !important; }
   .js .reveal, .reveal, .page-anim, .hero-eyebrow, .hero-headline, .hero-sub, .hero-cta, .hero-portrait { opacity: 1 !important; transform: none !important; animation: none !important; transition: none !important; }
   .article-header, .page-header { padding: 0 !important; margin: 0 0 1.5rem !important; border: none !important; background: none !important; }

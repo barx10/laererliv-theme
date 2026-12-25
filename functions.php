@@ -1034,3 +1034,8 @@ function laererliv_cpt_order( $query ) {
     }
 }
 add_action( 'pre_get_posts', 'laererliv_cpt_order' );
+
+// ========================================
+// TEMASØK
+// ========================================
+require get_template_directory() . '/inc/sok.php';
