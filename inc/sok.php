@@ -153,6 +153,13 @@ function laererliv_sok_forbered( $query ) {
 }
 add_action( 'pre_get_posts', 'laererliv_sok_forbered' );
 
+// Flere treff per side enn på forsiden, så leseren slipper å bla så mye.
+add_action( 'pre_get_posts', function ( $query ) {
+    if ( ! is_admin() && $query->is_main_query() && ( $query->is_search() || $query->is_tax( 'tema' ) ) ) {
+        $query->set( 'posts_per_page', 12 );
+    }
+} );
+
 // Innlegg-ID-ene som passer til søket, som trygg liste til SQL. 0 finnes aldri.
 function laererliv_sok_id_liste( $id ) {
     return implode( ',', array_map( 'intval', $id ? $id : array( 0 ) ) );
