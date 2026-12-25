@@ -3,7 +3,7 @@ Theme Name: Laererliv
 Theme URI: https://laererliv.no
 Author: Kenneth Bareksten
 Description: Skreddersydd tema for Laererliv. Fra klasserom til storsamfunn.
-Version: 1.5.2
+Version: 1.6.0
 Requires at least: 6.0
 Tested up to: 6.7
 Requires PHP: 7.4
@@ -633,3 +633,34 @@ footer { border-top: 3px solid var(--gold); padding: 4rem 2rem 1.5rem; }
 .about-body > p:first-child { font-family: 'Playfair Display', serif; font-size: 1.4rem; line-height: 1.6; font-weight: 400; color: var(--ink); margin-bottom: 2.25rem; }
 @media (max-width: 640px) { .about-body > p:first-child { font-size: 1.2rem; } .pub-year { font-size: 1.8rem; } }
 @media (prefers-reduced-motion: reduce) { .app-item::before, .project-item::before { transition: none; } }
+
+/* ========================================
+   TEMASØK
+   ======================================== */
+nav.main-nav { margin-left: auto; }
+.header-sok { margin-left: 1.5rem; }
+.header-sok summary { list-style: none; display: grid; place-items: center; width: 44px; height: 44px; cursor: pointer; color: var(--ink); transition: color var(--dur); }
+.header-sok summary::-webkit-details-marker { display: none; }
+.header-sok summary:hover, .header-sok[open] summary { color: var(--gold-ink); }
+.header-sok summary:focus-visible { outline: 2px solid var(--gold); outline-offset: -4px; }
+.header-sok-panel { position: absolute; top: 60px; left: 0; right: 0; background: var(--paper); border-bottom: 1px solid var(--border); box-shadow: 0 12px 24px rgba(0,0,0,0.06); padding: 2rem 3rem 2.25rem; display: grid; justify-items: center; gap: 1.5rem; }
+.header-sok-panel .search-form { width: 100%; max-width: 640px; }
+.tema-lenker { display: flex; flex-wrap: wrap; gap: 0.6rem 1.5rem; }
+.header-sok-panel .tema-lenker { width: 100%; max-width: 640px; }
+.empty-state .tema-lenker { margin-top: 2.5rem; }
+.tema-lenker a { font-size: 0.9rem; color: var(--forest); text-decoration: underline; text-decoration-color: var(--border); text-underline-offset: 4px; padding: 0.2rem 0; }
+.tema-lenker a:hover { color: var(--gold-ink); text-decoration-color: currentColor; }
+.sok-temaer { max-width: var(--max-w); margin: 0 auto 2rem; padding: 0 3rem; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.6rem 1rem; font-size: 0.9rem; color: var(--muted); }
+@media (min-width: 641px) and (max-width: 1024px) {
+  #site-header { padding: 0 1.5rem; }
+  nav.main-nav { gap: 1.1rem; }
+  nav.main-nav a { letter-spacing: 0.06em; }
+  .header-sok { margin-left: 0.5rem; }
+}
+@media (max-width: 640px) {
+  .header-sok { order: 1; margin-left: auto; }
+  .menu-toggle { order: 2; }
+  .header-sok-panel { padding: 1.5rem 1.5rem 1.75rem; }
+  .sok-temaer { padding: 0 1.5rem; }
+}
+@media print { .header-sok { display: none !important; } }

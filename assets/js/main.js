@@ -36,6 +36,25 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   // ========================================
+  // SØK I HEADEREN
+  // ========================================
+  var headerSok = document.querySelector('.header-sok');
+  if (headerSok) {
+    headerSok.addEventListener('toggle', function () {
+      if (headerSok.open) headerSok.querySelector('.search-field').focus();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && headerSok.open) {
+        headerSok.open = false;
+        headerSok.querySelector('summary').focus();
+      }
+    });
+    document.addEventListener('click', function (e) {
+      if (headerSok.open && !headerSok.contains(e.target)) headerSok.open = false;
+    });
+  }
+
+  // ========================================
   // REVEAL ON SCROLL
   // ========================================
   var reveals = document.querySelectorAll('.reveal');

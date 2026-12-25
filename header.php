@@ -39,6 +39,14 @@
     }
     ?>
   </nav>
+  <?php // <details> gjør at søket åpnes også uten JavaScript. ?>
+  <details class="header-sok">
+    <summary aria-label="Søk"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6"/><path d="M13 13l5 5"/></svg></summary>
+    <div class="header-sok-panel">
+      <?php get_search_form(); ?>
+      <?php laererliv_tema_lenker(); ?>
+    </div>
+  </details>
 </header>
 
 <main id="main">

@@ -3,7 +3,7 @@
 <div class="page-header page-header--tall">
   <div class="page-header-inner">
     <div>
-      <p class="page-eyebrow page-anim page-anim--1"><?php echo is_category() ? 'Kategori' : 'Arkiv'; ?></p>
+      <p class="page-eyebrow page-anim page-anim--1"><?php echo is_category() ? 'Kategori' : ( is_tax( 'tema' ) ? 'Tema' : 'Arkiv' ); ?></p>
       <h1 class="page-title page-anim page-anim--2"><?php the_archive_title(); ?></h1>
     </div>
     <?php if ( get_the_archive_description() ) : ?>
