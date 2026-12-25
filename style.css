@@ -3,7 +3,7 @@ Theme Name: Laererliv
 Theme URI: https://laererliv.no
 Author: Kenneth Bareksten
 Description: Skreddersydd tema for Laererliv. Fra klasserom til storsamfunn.
-Version: 1.7.1
+Version: 1.7.2
 Requires at least: 6.0
 Tested up to: 6.7
 Requires PHP: 7.4
@@ -179,6 +179,8 @@ nav.main-nav { margin-left: auto; }
 .filter-btn.active, .filter-btn:hover { color: var(--ink); border-bottom-color: var(--gold); }
 
 .downloads-section { max-width: 900px; margin: 0 auto; padding: 4rem 3rem 8rem; }
+.downloads-intro, .apps-intro { max-width: 65ch; margin-bottom: 2.5rem; line-height: 1.75; }
+.downloads-intro p + p, .apps-intro p + p { margin-top: 1rem; }
 .downloads-list { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
 .download-item { border: 1px solid var(--border); border-radius: 6px; background: var(--paper); transition: background 0.3s ease, opacity 0.5s ease, transform 0.5s ease, box-shadow 0.3s ease, visibility 0.5s; overflow: hidden; }
 .download-item:hover { background: #FAFAF7; box-shadow: var(--shadow-1); border-color: rgba(30,58,47,0.35); }
@@ -224,6 +226,7 @@ nav.main-nav { margin-left: auto; }
 .download-btn:hover { background: var(--forest); color: #fff; }
 
 .apps-section { max-width: var(--max-w); margin: 0 auto; padding: 0 3rem 4rem; }
+.apps-intro { margin: 4rem 0 0; }
 .section-group-label { font-size: var(--fs-label); letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold-ink); font-weight: 500; padding: 3rem 0 0.5rem; border-bottom: 1px solid var(--border); margin-bottom: 0; }
 .apps-list, .projects-list { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); border-left: 1px solid var(--border); }
 .app-item, .project-item { position: relative; display: flex; flex-direction: column; gap: 1.25rem; padding: 2rem; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); transition: background var(--dur), opacity 0.7s ease, transform 0.7s ease; }

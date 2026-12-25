@@ -28,6 +28,11 @@ if ( ! empty( $dl_cats ) && ! is_wp_error( $dl_cats ) ) : ?>
 <?php endif; ?>
 
 <section class="downloads-section">
+  <?php while ( have_posts() ) : the_post(); ?>
+    <?php if ( trim( get_the_content() ) ) : ?>
+      <div class="downloads-intro reveal"><?php the_content(); ?></div>
+    <?php endif; ?>
+  <?php endwhile; ?>
   <ul class="downloads-list">
     <?php
     $downloads = new WP_Query( array( 'post_type' => 'nedlastning', 'posts_per_page' => -1, 'orderby' => 'date', 'order' => 'DESC' ) );
