@@ -39,6 +39,11 @@ if ( ! $featured_id && $apps->posts ) $featured_id = $apps->posts[0]->ID;
 ?>
 
 <section class="apps-section">
+  <?php while ( have_posts() ) : the_post(); ?>
+    <?php if ( trim( get_the_content() ) ) : ?>
+      <div class="apps-intro reveal"><?php the_content(); ?></div>
+    <?php endif; ?>
+  <?php endwhile; ?>
   <p class="section-group-label">Lanserte prosjekter</p>
 
   <?php while ( $apps->have_posts() ) : $apps->the_post();
