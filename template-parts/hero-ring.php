@@ -17,7 +17,7 @@ $lapper  = array(
 );
 $navn    = get_theme_mod( 'laererliv_hero_name', 'Kenneth Bareksten' );
 $bilde   = get_theme_mod( 'laererliv_hero_ring_image' );
-$bilde   = $bilde ? $bilde : get_template_directory_uri() . '/assets/img/portrett-frilagt.webp';
+$bilde   = $bilde ? $bilde : get_template_directory_uri() . '/assets/img/portrett-frilagt.webp?ver=' . wp_get_theme()->get( 'Version' );
 $bilde_id = attachment_url_to_postid( $bilde );
 ?>
 <section class="hero hero--ring">
