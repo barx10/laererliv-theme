@@ -114,6 +114,11 @@ function laererliv_scripts() {
     // Tema-JS
     wp_enqueue_script( 'laererliv-main', get_template_directory_uri() . '/assets/js/main.js', array(), wp_get_theme()->get( 'Version' ), true );
 
+    // Ringen i toppseksjonen, bare på forsiden og bare når den er slått på
+    if ( is_front_page() && laererliv_har_ring() ) {
+        wp_enqueue_script( 'laererliv-ring', get_template_directory_uri() . '/assets/js/ring.js', array(), wp_get_theme()->get( 'Version' ), true );
+    }
+
     // Send data til JS
     wp_localize_script( 'laererliv-main', 'laererliv', array(
         'ajaxurl' => admin_url( 'admin-ajax.php' ),
@@ -355,6 +360,9 @@ function laererliv_add_meta_boxes() {
 
     // Lokalt prosjekt: GitHub-lenke
     add_meta_box( 'lokalt_prosjekt_detaljer', 'Prosjektdetaljer', 'laererliv_lokalt_prosjekt_meta_box', 'lokalt-prosjekt', 'normal', 'high' );
+
+    // Innlegg: med i ringen på forsiden eller ikke
+    add_meta_box( 'innlegg_ring', 'Ringen på forsiden', 'laererliv_ring_meta_box', 'post', 'side', 'default' );
 }
 add_action( 'add_meta_boxes', 'laererliv_add_meta_boxes' );
 
@@ -582,7 +590,34 @@ function laererliv_lokalt_prosjekt_meta_box( $post ) {
     <?php
 }
 
+function laererliv_ring_meta_box( $post ) {
+    wp_nonce_field( 'laererliv_ring_nonce', 'laererliv_ring_nonce' );
+    $valgt = get_post_meta( $post->ID, '_laererliv_ring', true );
+    $valg  = array( '' => 'Automatisk (de nyeste)', 'alltid' => 'Ta med', 'aldri' => 'Ikke ta med' );
+    ?>
+    <p>
+        <label for="laererliv-ring"><strong>Vis innlegget i ringen:</strong></label><br>
+        <select id="laererliv-ring" name="_laererliv_ring" style="width:100%;">
+            <?php foreach ( $valg as $verdi => $tekst ) : ?>
+            <option value="<?php echo esc_attr( $verdi ); ?>" <?php selected( $valgt, $verdi ); ?>><?php echo esc_html( $tekst ); ?></option>
+            <?php endforeach; ?>
+        </select>
+        <br><small>Ringen har plass til fire innlegg. Innlegget må ha fremhevet bilde.</small>
+    </p>
+    <?php
+}
+
 function laererliv_save_meta( $post_id ) {
+    // Innlegg i ringen
+    if ( isset( $_POST['laererliv_ring_nonce'], $_POST['_laererliv_ring'] ) && wp_verify_nonce( $_POST['laererliv_ring_nonce'], 'laererliv_ring_nonce' ) ) {
+        $valg = sanitize_key( $_POST['_laererliv_ring'] );
+        if ( in_array( $valg, array( 'alltid', 'aldri' ), true ) ) {
+            update_post_meta( $post_id, '_laererliv_ring', $valg );
+        } else {
+            delete_post_meta( $post_id, '_laererliv_ring' );
+        }
+    }
+
     // Nedlastning
     if ( isset( $_POST['laererliv_nedlastning_nonce'] ) && wp_verify_nonce( $_POST['laererliv_nedlastning_nonce'], 'laererliv_nedlastning_nonce' ) ) {
         if ( isset( $_POST['_nedlastning_filtype'] ) ) update_post_meta( $post_id, '_nedlastning_filtype', sanitize_text_field( $_POST['_nedlastning_filtype'] ) );
@@ -757,6 +792,36 @@ function laererliv_is_page_template_slug( $slug ) {
     return is_page() && get_page_template_slug() === $slug;
 }
 
+/**
+ * Er ringen slått på i Tilpass?
+ */
+function laererliv_har_ring() {
+    return 'ring' === get_theme_mod( 'laererliv_hero_variant', 'klassisk' );
+}
+
+/**
+ * Inntil fire innlegg til ringen: de som er satt til «Ta med», deretter de nyeste.
+ * Siste innlegg fylles ikke på automatisk, siden det alt vises på lappen ved siden av.
+ */
+function laererliv_ring_innlegg() {
+    $med_bilde = array( 'key' => '_thumbnail_id', 'compare' => 'EXISTS' );
+    $valgte    = get_posts( array(
+        'numberposts' => 4,
+        'fields'      => 'ids',
+        'meta_query'  => array( $med_bilde, array( 'key' => '_laererliv_ring', 'value' => 'alltid' ) ),
+    ) );
+    if ( count( $valgte ) >= 4 ) return $valgte;
+
+    $siste = get_posts( array( 'numberposts' => 1, 'fields' => 'ids' ) );
+    $nyeste = get_posts( array(
+        'numberposts'  => 4 - count( $valgte ),
+        'fields'       => 'ids',
+        'post__not_in' => array_merge( $valgte, $siste ),
+        'meta_query'   => array( $med_bilde, array( 'key' => '_laererliv_ring', 'compare' => 'NOT EXISTS' ) ),
+    ) );
+    return array_merge( $valgte, $nyeste );
+}
+
 // ========================================
 // CUSTOMIZER
 // ========================================
@@ -766,6 +831,21 @@ function laererliv_customize_register( $wp_customize ) {
     $wp_customize->add_section( 'laererliv_hero', array(
         'title'    => 'Hero / Landingsside',
         'priority' => 30,
+    ) );
+
+    // Klassisk toppseksjon eller ring
+    $wp_customize->add_setting( 'laererliv_hero_variant', array(
+        'default'           => 'klassisk',
+        'sanitize_callback' => function ( $verdi ) { return 'ring' === $verdi ? 'ring' : 'klassisk'; },
+    ) );
+    $wp_customize->add_control( 'laererliv_hero_variant', array(
+        'label'   => 'Toppseksjon',
+        'section' => 'laererliv_hero',
+        'type'    => 'radio',
+        'choices' => array(
+            'klassisk' => 'Klassisk',
+            'ring'     => 'Ring',
+        ),
     ) );
 
     // Eyebrow
@@ -831,6 +911,17 @@ function laererliv_customize_register( $wp_customize ) {
     $wp_customize->add_control( new WP_Customize_Image_Control( $wp_customize, 'laererliv_hero_image', array(
         'label'   => 'Portrettbilde',
         'section' => 'laererliv_hero',
+    ) ) );
+
+    // Frilagt portrett til ringen
+    $wp_customize->add_setting( 'laererliv_hero_ring_image', array(
+        'default'           => '',
+        'sanitize_callback' => 'esc_url_raw',
+    ) );
+    $wp_customize->add_control( new WP_Customize_Image_Control( $wp_customize, 'laererliv_hero_ring_image', array(
+        'label'       => 'Frilagt portrett (bare for ringen)',
+        'description' => 'Kvadratisk PNG eller WebP med gjennomsiktig bakgrunn. Uten bilde her brukes det som følger med temaet.',
+        'section'     => 'laererliv_hero',
     ) ) );
 
     // Navn under portrett

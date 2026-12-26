@@ -2,6 +2,7 @@
 
 <?php if ( is_front_page() ) : ?>
 
+<?php if ( laererliv_har_ring() ) : get_template_part( 'template-parts/hero-ring' ); else : ?>
 <section class="hero">
   <div class="hero-text">
     <p class="hero-eyebrow"><?php echo esc_html( get_theme_mod( 'laererliv_hero_eyebrow', 'Fra klasserom til storsamfunn' ) ); ?></p>
@@ -37,6 +38,7 @@
     </div>
   </div>
 </section>
+<?php endif; ?>
 
 <?php
 $featured = new WP_Query( array( 'posts_per_page' => 1, 'post_status' => 'publish', 'no_found_rows' => true ) );
@@ -67,7 +69,7 @@ if ( $featured->have_posts() ) : $featured->the_post();
   endwhile; wp_reset_postdata(); ?>
 </div>
 
-<div class="section-header reveal"><h2><?php echo esc_html( get_theme_mod( 'laererliv_archive_heading', 'Arkiv' ) ); ?></h2></div>
+<div class="section-header reveal" id="arkiv"><h2><?php echo esc_html( get_theme_mod( 'laererliv_archive_heading', 'Arkiv' ) ); ?></h2></div>
 <section class="archive-section reveal">
   <div class="archive-years">
     <p class="archive-years-label"><?php echo esc_html( get_theme_mod( 'laererliv_archive_years_label', 'Velg år' ) ); ?></p>

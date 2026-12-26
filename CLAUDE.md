@@ -43,6 +43,7 @@ Andre variabler: --max-w, --fs-label, --fs-meta, --radius, --dur, --shadow-1, --
 Header: fast, 60px høy, z-index 100. Har backdrop-filter, så fixed-elementer inni den (mobilmenyen) må ha eksplisitt høyde.
 Footer: dempet grønn (--footer-bg) med gull linje øverst
 Mobilmeny: under 640px, fullskjerm med lenker i Playfair. body får klassen menu-open mens den er åpen.
+Toppseksjon: velges i Tilpass → Hero / Landingsside → Toppseksjon. «Klassisk» (standard) ligger i index.php, «Ring» i template-parts/hero-ring.php med assets/js/ring.js og klassen hero--ring. Innlegg velges til ringen med metafeltet _laererliv_ring (alltid, aldri eller tomt for automatisk).
 Hurtigbuffer: CSS og JS lastes med temaversjonen. Øk Version i style.css ved hver endring.
 
 CSS-struktur: hver komponent har reglene sine samlet på ett sted, med mobilregler i blokkene for 1100px, 1024px og 640px. Ikke legg til overstyringer nederst i filen.
@@ -61,6 +62,8 @@ pub_kilde → publikasjon
 
 Hjelpefunksjoner
 
+laererliv_har_ring() — er ringen slått på
+laererliv_ring_innlegg() — inntil fire innlegg til ringen
 laererliv_norsk_dato($post_id) — "22. februar 2026"
 laererliv_kort_dato($post_id) — "22. feb 2026"
 laererliv_lesetid($post_id) — "X min lesetid"
